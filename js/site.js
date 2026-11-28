@@ -236,29 +236,7 @@
   // to an ISO 8601 date with timezone offset, or null if the exact date is TBA. Use
   // countdownLabel for an approximate schedule such as "THIS DECEMBER 2027" and
   // countdownOver for the label shown after the countdown ends.
-  const eventCountdowns = [
-    {
-      id: "new-fandom",
-      eyebrow: "NEW FANDOM!!!",
-      title: "LOVE OR ANGER?",
-      countdownRelease: "2026-11-17T12:00:00+08:00",
-      countdownOver: "WELCOME TO ANGRY BIRDS FANDOM",
-      image: "assets/event/new-fandom.jpg",
-      imageAlt: "Colorful PewJay artwork for an upcoming creative event",
-      link: "https://youtu.be/I_IJ2MuE3A8?si=VbZbj4WagSjZXJ4J",
-      linkLabel: "WATCH TEASER"
-    },
-    {
-      id: "new-sondtrack-release",
-      eyebrow: "JISOO",
-      title: "SUN SHOWERS",
-      countdownRelease: "2026-11-20T12:00:00+08:00",
-      countdownOver: "NOW STREAMING",
-      image: "assets/event/Jisoo-Sun-Showers.jpg",
-      imageAlt: "Colorful PewJay artwork for an upcoming creative event",
-      link: "https://jisoo.lnk.to/SunShowers?fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAafivu52sQpOLYWHbKSfJePwlg60swSW1mFQvIqTm1yzo7HzIJbbW98b5kELOg_aem_KFPgB96teA1nPal3yKgwbg",
-      linkLabel: "LISTEN NOW"
-    },
+  const eventCountdowns = [    
     {
       id: "new-movie-release",
       eyebrow: "THIS THEATER",
@@ -444,8 +422,7 @@
         name: "_Redxsilver_",
         username: "@Redilver_Silvered_forever",
         photo: "assets/fandom-collaboration/user-photo/redilver-silvered-forever.jpg",
-        socialLink: [{ name: "Instagram", url: "https://www.instagram.com/redilver_silveredforever/?utm_source=ig_web_button_share_sheet", icon: "fa-instagram" },
-                     { name: "YouTube", url: "https://youtube.com/@redilver_silvered_forever?si=UHuLSpllqu5Remfn", icon: "fa-youtube" },
+        socialLink: [{ name: "YouTube", url: "https://youtube.com/@redilver_silvered_forever?si=UHuLSpllqu5Remfn", icon: "fa-youtube" },
                      { name: "Pinterest", url: "https://ph.pinterest.com/Redilver_silvered_forever/_created/", icon: "fa-pinterest" },
                      { name: "DeviantArt", url: "https://www.deviantart.com/sonicmoviecute", icon: "fa-deviantart" },
                      { name: "TikTok", url: "https://www.tiktok.com/@_redxsilver_?_t=8pW0kPENIPg&_r=1", icon: "fa-tiktok" }
