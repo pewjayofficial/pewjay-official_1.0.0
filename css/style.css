@@ -1316,6 +1316,7 @@ img { display: block; max-width: 100%; }
 .fans-feature-hero__copy h1 { margin: 0 0 13px; font-size: clamp(43px, 7.4vw, 90px); font-weight: 700; letter-spacing: -.075em; line-height: .98; text-shadow: 0 8px 42px rgba(0, 0, 0, .5); }
 .fans-feature-hero__date { display: flex; align-items: center; gap: 9px; margin: 0; color: #e2e9f0; font-size: 10px; font-weight: 600; letter-spacing: .16em; }
 .fans-feature-hero__date i { color: #ffa2c9; }
+.fans-feature-hero__button { margin-top: 21px; }
 .fans-feature-hero__index { position: absolute; right: var(--page-gutter); bottom: 25px; display: inline-flex; align-items: center; gap: 10px; color: rgba(231, 238, 246, .67); font-size: 7px; font-weight: 600; letter-spacing: .15em; }
 .fans-feature-hero__index i { width: 4px; height: 4px; border-radius: 50%; background: #ffa2c9; box-shadow: 0 0 10px #ff85b7; }
 .fandom-showcase { position: relative; display: flex; min-height: 550px; align-items: center; overflow: hidden; padding: 30px var(--page-gutter); border-bottom: 1px solid rgba(160, 205, 237, .12); background: #0a1523; isolation: isolate; }

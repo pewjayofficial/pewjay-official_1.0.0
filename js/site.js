@@ -27,7 +27,14 @@
     imageAlt: "",
     imagePosition: "center 50%",
     indexLabel: "PEWJAY FANDOMS",
-    index: "01 / 03"
+    index: "01 / 03",
+    button: {
+      // false = show the link button; true = private/invisible.
+      mode: false,
+      label: "WATCH TRAILER",
+      href: "https://youtu.be/l6sIINzzdGU?si=K1xjXjPNdfpGQ8vR",
+      target: "_blank"
+    }
   };
 
   // Navigation feature note: when adding or changing a film, event, or release here,
@@ -705,6 +712,7 @@
     const title = hero.querySelector("[data-fans-hero-title]");
     const releaseDate = hero.querySelector("[data-fans-hero-release-date]");
     const index = hero.querySelector("[data-fans-hero-index]");
+    const button = hero.querySelector("[data-fans-hero-button]");
 
     if (image) {
       image.src = fansHero.image;
@@ -718,6 +726,34 @@
     if (index) {
       const marker = index.querySelector("i");
       index.replaceChildren(document.createTextNode(`${fansHero.indexLabel} `), marker, document.createTextNode(` ${fansHero.index}`));
+    }
+    if (button) {
+      const buttonConfig = fansHero.button;
+      const hasButton = buttonConfig
+        && buttonConfig.mode !== true
+        && typeof buttonConfig.href === "string"
+        && buttonConfig.href.trim()
+        && typeof buttonConfig.label === "string"
+        && buttonConfig.label.trim();
+      button.hidden = !hasButton;
+      button.style.display = hasButton ? "" : "none";
+      button.setAttribute("aria-hidden", String(!hasButton));
+      button.replaceChildren();
+      button.removeAttribute("href");
+      button.removeAttribute("target");
+      button.removeAttribute("rel");
+      if (hasButton) {
+        button.href = buttonConfig.href.trim();
+        button.append(document.createTextNode(buttonConfig.label.trim()));
+        const icon = document.createElement("i");
+        icon.className = "fa-solid fa-arrow-right";
+        icon.setAttribute("aria-hidden", "true");
+        button.append(icon);
+        if (buttonConfig.target === "_blank") {
+          button.target = "_blank";
+          button.rel = "noopener noreferrer";
+        }
+      }
     }
   }
 
