@@ -16,14 +16,25 @@
     ["Donation", "donation.html"] 
   ];
 
-  // false = public (show the top promo); true = private (hide the top promo).
-  const TOP_NAV_PRIVATE_MODE = false;
-  // Separate What's New switch: false = public (show the panel); true = private (hide it).
-  const WHATS_NEW_PRIVATE_MODE = false;
+  // Edit the Fans hero content here. mode: false = active; true = not active.
+  const fansHero = {
+    mode: false,
+    updateLabel: "NEW UPDATE",
+    subheading: "THIS THEATERS",
+    title: "THE ANGRY BIRDS MOVIE 3",
+    releaseDate: "DECEMBER 23, 2026",
+    image: "assets/fans/bg/fans-hero.jpg",
+    imageAlt: "",
+    imagePosition: "center 50%",
+    indexLabel: "PEWJAY FANDOMS",
+    index: "01 / 03"
+  };
 
   // Navigation feature note: when adding or changing a film, event, or release here,
   // include a short summary of the changed title, date, links, and image in the chat handoff.
   const navigationPromo = {
+    // false = active/public (show the promo); true = not active/private (hide it).
+    mode: false,
     film: {
       image: "assets/new-event-navigation-top/logo-film.png",
       imageAlt: "The Angry Birds Movie 3 logo"
@@ -39,6 +50,8 @@
       ["Spotify", "assets/new-event-navigation-top/spotify-icon.png", "https://open.spotify.com/track/43LLlCRgC6fYYqIaXGLmpd"]
     ]
   };
+
+  const navigationPromoPrivateMode = navigationPromo.mode;
 
   const socialLinks = [
     ["YouTube", "https://youtube.com/@PewJay_Art", "fa-youtube"],
@@ -72,12 +85,12 @@
       </div>
     </div>`;
 
-  const topNavigationPromoMarkup = TOP_NAV_PRIVATE_MODE ? "" : navigationPromoMarkup;
+  const topNavigationPromoMarkup = navigationPromoPrivateMode ? "" : navigationPromoMarkup;
 
   const navigationPromoStyles = `
-    :root { --site-promo-height: ${TOP_NAV_PRIVATE_MODE ? "0px" : "54px"}; --site-nav-height: 86px; --site-header-height: calc(var(--site-promo-height) + var(--site-nav-height)); }
+    :root { --site-promo-height: ${navigationPromoPrivateMode ? "0px" : "54px"}; --site-nav-height: 86px; --site-header-height: calc(var(--site-promo-height) + var(--site-nav-height)); }
     .site-header { display: flex; height: var(--site-header-height); flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: 0; }
-    .site-header__promo { display: ${TOP_NAV_PRIVATE_MODE ? "none" : "flex"}; width: 100%; height: var(--site-promo-height); min-height: 0; flex: 0 0 auto; align-items: center; justify-content: center; gap: clamp(68px, 8vw, 120px); padding: 4px var(--page-gutter); border: 0; border-bottom: 1px solid rgba(48, 30, 56, .2); border-radius: 0; color: #24172d; background: linear-gradient(90deg, #f4a900, #ffd126 50%, #f4a900); }
+    .site-header__promo { display: ${navigationPromoPrivateMode ? "none" : "flex"}; width: 100%; height: var(--site-promo-height); min-height: 0; flex: 0 0 auto; align-items: center; justify-content: center; gap: clamp(68px, 8vw, 120px); padding: 4px var(--page-gutter); border: 0; border-bottom: 1px solid rgba(48, 30, 56, .2); border-radius: 0; color: #24172d; background: linear-gradient(90deg, #f4a900, #ffd126 50%, #f4a900); }
     .site-header__promo-film { display: flex; min-width: 0; align-items: center; justify-content: flex-start; }
     .site-header__promo-film img { width: min(100%, 190px); max-height: 42px; object-fit: contain; }
     .site-header__promo-release { display: flex; min-width: 0; align-items: center; justify-content: center; gap: 10px; color: #24172d; }
@@ -95,7 +108,7 @@
     .subpage-main { padding-top: var(--site-header-height); }
     .story-panel { padding-top: calc(112px + var(--site-promo-height)); }
     @media (max-width: 760px) {
-      :root { --site-promo-height: ${TOP_NAV_PRIVATE_MODE ? "0px" : "46px"}; --site-nav-height: 75px; }
+      :root { --site-promo-height: ${navigationPromoPrivateMode ? "0px" : "46px"}; --site-nav-height: 75px; }
       .site-header__row { gap: 11px; }
       .site-header__promo { gap: clamp(30px, 6vw, 46px); }
       .site-header__promo-film img { width: min(100%, 82px); max-height: 30px; }
@@ -199,7 +212,10 @@
   };
 
   // Edit this list to change the What's New slides, photos, release details, or optional buttons.
-  const whatsNewItems = [
+  const whatsNew = {
+    // false = active/public (show the panel); true = not active/private (hide it).
+    mode: false,
+    items: [
     {
       subheading: 'JISOO — SUN SHOWERS',
       releaseDate: "November 20, 2026",
@@ -230,7 +246,10 @@
       linkLabel: "WATCH TRAILER",
       linkTarget: "_blank"
     }
-  ];
+    ]
+  };
+
+  const whatsNewPrivateMode = whatsNew.mode;
 
   // Add or edit event objects here. Give each event a unique id. Set countdownRelease
   // to an ISO 8601 date with timezone offset, or null if the exact date is TBA. Use
@@ -671,6 +690,37 @@
     }
   ];
 
+  function setupFansHero() {
+    const hero = document.querySelector("[data-fans-hero]");
+    if (!hero) return;
+    const isInactive = fansHero.mode === true;
+    hero.hidden = isInactive;
+    hero.style.display = isInactive ? "none" : "";
+    hero.setAttribute("aria-hidden", String(isInactive));
+    if (isInactive) return;
+
+    const image = hero.querySelector("[data-fans-hero-image]");
+    const update = hero.querySelector("[data-fans-hero-update]");
+    const eyebrow = hero.querySelector("[data-fans-hero-subheading]");
+    const title = hero.querySelector("[data-fans-hero-title]");
+    const releaseDate = hero.querySelector("[data-fans-hero-release-date]");
+    const index = hero.querySelector("[data-fans-hero-index]");
+
+    if (image) {
+      image.src = fansHero.image;
+      image.alt = fansHero.imageAlt;
+      image.style.objectPosition = fansHero.imagePosition;
+    }
+    if (update) update.replaceChildren(update.querySelector("span"), document.createTextNode(fansHero.updateLabel));
+    if (eyebrow) eyebrow.replaceChildren(eyebrow.querySelector(".eyebrow-line"), document.createTextNode(fansHero.subheading));
+    if (title) title.textContent = fansHero.title;
+    if (releaseDate) releaseDate.replaceChildren(releaseDate.querySelector("i"), document.createTextNode(fansHero.releaseDate));
+    if (index) {
+      const marker = index.querySelector("i");
+      index.replaceChildren(document.createTextNode(`${fansHero.indexLabel} `), marker, document.createTextNode(` ${fansHero.index}`));
+    }
+  }
+
   function mountSharedRegions() {
     if (!document.querySelector("[data-navigation-promo-styles]")) {
       const style = document.createElement("style");
@@ -824,11 +874,11 @@
     if (!deck) return;
     const whatsNewPanel = deck.querySelector("[data-whats-new-panel]");
     const whatsNewDot = deck.querySelector('[data-story-dot="1"]');
-    if (WHATS_NEW_PRIVATE_MODE) {
+    if (whatsNewPrivateMode) {
       if (whatsNewPanel) whatsNewPanel.hidden = true;
       if (whatsNewDot) whatsNewDot.hidden = true;
     }
-    const panels = [...deck.querySelectorAll("[data-story-panel]")].filter((panel) => !(WHATS_NEW_PRIVATE_MODE && panel === whatsNewPanel));
+    const panels = [...deck.querySelectorAll("[data-story-panel]")].filter((panel) => !(whatsNewPrivateMode && panel === whatsNewPanel));
     const dots = [...deck.querySelectorAll("[data-story-dot]")].filter((dot) => !dot.hidden);
     dots.forEach((dot, index) => { dot.dataset.storyDot = String(index); });
     const progress = deck.querySelector("[data-story-progress]");
@@ -935,7 +985,7 @@
 
   function setupWhatsNew() {
     const panel = document.querySelector("[data-whats-new-panel]");
-    if (!panel || WHATS_NEW_PRIVATE_MODE || !whatsNewItems.length) return;
+    if (!panel || whatsNewPrivateMode || !whatsNew.items.length) return;
 
     const image = panel.querySelector("[data-whats-new-image]");
     const subheading = panel.querySelector("[data-whats-new-subheading]");
@@ -958,7 +1008,7 @@
     };
 
     const paint = (index) => {
-      const item = whatsNewItems[index];
+      const item = whatsNew.items[index];
       if (!item) return;
       if (image) {
         image.src = item.image;
@@ -990,7 +1040,7 @@
     };
 
     const render = (index, animate = false) => {
-      if (!whatsNewItems[index]) return;
+      if (!whatsNew.items[index]) return;
       if (!animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         window.clearTimeout(transitionTimer);
         pendingIndex = null;
@@ -1015,7 +1065,7 @@
     };
 
     if (dots) {
-      dots.replaceChildren(...whatsNewItems.map((item, index) => {
+      dots.replaceChildren(...whatsNew.items.map((item, index) => {
         const dot = document.createElement("button");
         dot.type = "button";
         dot.className = "whats-new__dot";
@@ -1024,13 +1074,13 @@
         dot.addEventListener("click", () => render(index, true));
         return dot;
       }));
-      dots.hidden = whatsNewItems.length < 2;
+      dots.hidden = whatsNew.items.length < 2;
     }
-    if (controls) controls.hidden = whatsNewItems.length < 2;
+    if (controls) controls.hidden = whatsNew.items.length < 2;
     stepButtons.forEach((button) => button.addEventListener("click", () => {
       const direction = Number(button.dataset.whatsNewStep);
       const currentIndex = pendingIndex ?? activeIndex;
-      render((currentIndex + direction + whatsNewItems.length) % whatsNewItems.length, true);
+      render((currentIndex + direction + whatsNew.items.length) % whatsNew.items.length, true);
     }));
 
     document.addEventListener("keydown", (event) => {
@@ -1040,7 +1090,7 @@
       if (!direction) return;
       event.preventDefault();
       const currentIndex = pendingIndex ?? activeIndex;
-      render((currentIndex + direction + whatsNewItems.length) % whatsNewItems.length, true);
+      render((currentIndex + direction + whatsNew.items.length) % whatsNew.items.length, true);
     });
 
     let swipeStart = null;
@@ -1057,7 +1107,7 @@
       if (Math.abs(deltaX) < 52 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.15) return;
       const currentIndex = pendingIndex ?? activeIndex;
       const direction = deltaX < 0 ? 1 : -1;
-      render((currentIndex + direction + whatsNewItems.length) % whatsNewItems.length, true);
+      render((currentIndex + direction + whatsNew.items.length) % whatsNew.items.length, true);
     }, { passive: true });
     panel.addEventListener("touchcancel", () => { swipeStart = null; }, { passive: true });
 
@@ -1931,6 +1981,7 @@
     setupIntro();
     setupCookieNotice();
     setupBackToTop();
+    setupFansHero();
     setupStoryDeck();
     setupWhatsNew();
     setupRotatingHeading();
