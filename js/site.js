@@ -34,7 +34,7 @@
   // include a short summary of the changed title, date, links, and image in the chat handoff.
   const navigationPromo = {
     // false = active/public (show the promo); true = not active/private (hide it).
-    mode: false,
+    mode: true,
     film: {
       image: "assets/new-event-navigation-top/logo-film.png",
       imageAlt: "The Angry Birds Movie 3 logo"
