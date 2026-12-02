@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Learn about PewJay's theater collection and explore movie-inspired images and posters.">
+  <title>ABOUT THEATERS - PEWJAY OFFICIAL</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body class="page page-subpage page-theaters" data-page="theaters">
+  <div data-site-header></div>
+  <div class="page-transition is-visible" id="pageTransition" aria-hidden="true">
+    <div class="transition-mark"><span></span><span></span><span></span></div>
+    <img src="assets/logo-name.png" alt="">
+    <p>LOADING PEWJAY</p>
+  </div>
+
+  <main class="subpage-main theaters-main" data-theaters-page>
+    <nav class="theaters-section-nav" aria-label="Theaters page sections">
+      <span class="theaters-section-nav__label"><i class="fa-solid fa-film" aria-hidden="true"></i> PEWJAY AT THE MOVIES</span>
+      <div class="theaters-section-nav__links">
+        <a href="#about" data-theaters-page-link="about" aria-current="location">ABOUT</a>
+        <a href="#in-cinemas" data-theaters-page-link="in-cinemas">IN CINEMAS</a>
+      </div>
+    </nav>
+
+    <div class="theaters-view-stage" data-theaters-view-stage>
+      <div class="theaters-view is-active" id="about" data-theaters-view="about">
+      <section class="theaters-hero" aria-labelledby="theatersHeroHeading">
+      <div class="theaters-hero__backdrop" aria-hidden="true"></div>
+      <div class="theaters-hero__shade" aria-hidden="true"></div>
+      <div class="theaters-hero__copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> PEWJAY OFFICIAL <span class="theaters-hero__eyebrow-divider">·</span> THEATERS</p>
+        <h1 id="theatersHeroHeading">MOVIES TAKE US<br>TO <span data-theaters-rotating-word>ANOTHER WORLD</span></h1>
+        <p>Big-screen stories, favorite characters, and a gallery of moments worth keeping.</p>
+        <a class="button button--primary" href="#theaters-about">About this collection <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+      </div>
+      <div class="theaters-hero__signature" aria-hidden="true"><span>01</span><i></i><span>STORIES ON THE BIG SCREEN</span></div>
+      <a class="theaters-hero__scroll" href="#theaters-about"><span>SCROLL TO EXPLORE</span><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+    </section>
+
+    <section class="theaters-about" id="theaters-about" aria-labelledby="theatersAboutHeading">
+      <div class="theaters-about__copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE ABOUT THIS SPACE</p>
+        <h2 id="theatersAboutHeading">A love for stories, <span>made for the big screen.</span></h2>
+        <p>PewJay Theaters is a collection of movie-inspired artwork and cinema memories. Explore favorite worlds like Trolls, Elemental, and Angry Birds through original images and poster art, all gathered in one place.</p>
+        <p>Pick a collection, browse the gallery, and enjoy the stories that keep bringing us back to the movies.</p>
+        <a class="text-link" href="#theaters-gallery">Explore the gallery <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <figure class="theaters-about__visual" data-theaters-visual>
+        <img data-theaters-about-image src="assets/theaters/image/trolls/1.jpg" alt="Trolls-inspired artwork from the PewJay cinema collection">
+        <span class="theaters-about__visual-shade" aria-hidden="true"></span>
+        <figcaption><span>FROM THE PEWJAY COLLECTION</span><strong data-theaters-about-caption>TROLLS</strong></figcaption>
+        <span class="theaters-about__visual-index" data-theaters-about-index aria-live="polite">01 <i></i> 06</span>
+        <button class="theaters-about__next" type="button" data-theaters-about-next aria-label="Show the next theater collection image"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+      </figure>
+    </section>
+
+    <section class="theaters-gallery" id="theaters-gallery" aria-labelledby="theatersGalleryHeading">
+      <div class="theaters-section-heading theaters-gallery__heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> KEEP A MOMENT FROM THE MOVIES</p>
+          <h2 id="theatersGalleryHeading">THE <span>GALLERY</span></h2>
+          <p>Browse the image collections and posters by movie.</p>
+        </div>
+        <span class="theaters-section-heading__note"><i class="fa-regular fa-images" aria-hidden="true"></i> CINEMA COLLECTIONS</span>
+      </div>
+
+      <div class="theaters-gallery__filters" data-theater-gallery-filters role="group" aria-label="Choose a movie collection"></div>
+
+      <div class="theaters-gallery__rows" data-theater-gallery aria-live="polite">
+        <section class="theaters-gallery-row theaters-gallery-row--images" aria-labelledby="theatersImagesHeading">
+          <div class="theaters-gallery-row__heading">
+            <div><h3 id="theatersImagesHeading">IMAGES</h3></div>
+          </div>
+          <div class="theaters-gallery-carousel theaters-gallery-carousel--images" data-theater-gallery-carousel="images">
+            <button class="theaters-gallery-arrow theaters-gallery-arrow--previous" type="button" data-theater-gallery-step="-1" data-theater-gallery-type="images" aria-label="Previous image"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+            <div class="theaters-gallery-carousel__viewport" data-theater-gallery-viewport="images">
+              <div class="theaters-gallery-carousel__track" data-theater-gallery-track="images"></div>
+            </div>
+            <button class="theaters-gallery-arrow theaters-gallery-arrow--next" type="button" data-theater-gallery-step="1" data-theater-gallery-type="images" aria-label="Next image"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </div>
+          <p class="theaters-gallery-row__count" data-theater-gallery-count="images" aria-live="polite"></p>
+        </section>
+
+        <section class="theaters-gallery-row theaters-gallery-row--posters" aria-labelledby="theatersPostersHeading">
+          <div class="theaters-gallery-row__heading">
+            <div><h3 id="theatersPostersHeading">POSTERS</h3></div>
+          </div>
+          <div class="theaters-gallery-carousel theaters-gallery-carousel--posters" data-theater-gallery-carousel="posters">
+            <button class="theaters-gallery-arrow theaters-gallery-arrow--previous" type="button" data-theater-gallery-step="-1" data-theater-gallery-type="posters" aria-label="Previous poster"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+            <div class="theaters-gallery-carousel__viewport" data-theater-gallery-viewport="posters">
+              <div class="theaters-gallery-carousel__track" data-theater-gallery-track="posters"></div>
+            </div>
+            <button class="theaters-gallery-arrow theaters-gallery-arrow--next" type="button" data-theater-gallery-step="1" data-theater-gallery-type="posters" aria-label="Next poster"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </div>
+          <p class="theaters-gallery-row__count" data-theater-gallery-count="posters" aria-live="polite"></p>
+        </section>
+      </div>
+    </section>
+      </div>
+
+      <div class="theaters-view in-cinemas-view" id="in-cinemas" data-theaters-view="in-cinemas" hidden>
+        <section class="in-cinemas-feature" data-in-cinemas-feature aria-labelledby="inCinemasHeading">
+          <div class="in-cinemas-feature__backdrop" aria-hidden="true">
+            <img data-in-cinemas-backdrop src="assets/theaters/whats-new-release/angry-birds-movie-3.jpg" alt="">
+            <span></span>
+          </div>
+          <div class="in-cinemas-feature__layout">
+            <div class="in-cinemas-feature__copy">
+              <p class="eyebrow"><span class="eyebrow-line"></span> PEWJAY THEATERS <span class="in-cinemas-feature__eyebrow-dot">·</span> UPCOMING FEATURE</p>
+              <h1 id="inCinemasHeading">COMING<br><span>SOON</span></h1>
+              <div class="in-cinemas-feature__film-title">
+                <p>NEXT AT THE MOVIES</p>
+                <h2 data-in-cinemas-title>THE ANGRY BIRDS MOVIE 3</h2>
+              </div>
+              <div class="in-cinemas-feature__release-card">
+                <span class="in-cinemas-feature__release-icon"><i class="fa-regular fa-calendar" aria-hidden="true"></i></span>
+                <span class="in-cinemas-feature__release-copy"><small>RELEASE DATE</small><strong data-in-cinemas-date>DECEMBER 23, 2026</strong></span>
+                <span class="in-cinemas-feature__release-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+              </div>
+              <div class="in-cinemas-feature__venue-card">
+                <span class="in-cinemas-feature__venue-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+                <span class="in-cinemas-feature__venue-copy"><small>BIG-SCREENING AT</small><strong data-in-cinemas-venue>Southwoods Cinemas</strong><em data-in-cinemas-venue-note>(Megaworld Cinemas), or more</em></span>
+              </div>
+              <p class="in-cinemas-feature__note">Watch this space for more big-screening locations.</p>
+            </div>
+            <figure class="in-cinemas-feature__poster">
+              <span class="in-cinemas-feature__poster-frame" aria-hidden="true"></span>
+              <img data-in-cinemas-poster src="assets/theaters/whats-new-release/angry-birds-movie-3.jpg" alt="The Angry Birds Movie 3 poster">
+              <span class="in-cinemas-feature__poster-glow" aria-hidden="true"></span>
+              <figcaption><span>THE NEXT BIG-SCREEN MOMENT</span><strong>ONLY BIG-SCREENING</strong></figcaption>
+              <span class="in-cinemas-feature__poster-index" aria-hidden="true">01 <i></i> 01</span>
+            </figure>
+          </div>
+          <div class="in-cinemas-feature__footer"><span><i class="fa-solid fa-film" aria-hidden="true"></i> STORIES MADE TO BE SEEN TOGETHER</span><span>01 <i></i> IN CINEMAS</span></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="ask-section page-section" id="theaters-contact" aria-labelledby="theatersContactHeading">
+      <div class="ask-orbit" aria-hidden="true"></div>
+      <div class="ask-copy">
+        <p class="eyebrow">LET'S MAKE SOMETHING GOOD</p>
+        <h2 id="theatersContactHeading">Have a little<br><span>something to say?</span></h2>
+        <p>Questions, ideas, or just want to say hello? Send PewJay a note.</p>
+        <a class="ask-email" href="mailto:justinjayhernando900@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> justinjayhernando900@gmail.com</a>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <label for="contactEmail">Your email</label>
+        <input id="contactEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <label for="contactMessage">Your message</label>
+        <textarea id="contactMessage" name="message" rows="4" placeholder="Write a little note..." required></textarea>
+        <button class="button button--primary" type="submit">Send your note <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+        <p class="form-note" data-form-note>Opens your email app to send your message.</p>
+      </form>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+  <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i><span>Top</span></button>
+</body>
+</html>
