@@ -2,18 +2,55 @@
   "use strict";
 
   // Set true to take the site offline for maintenance; set false to bring it online.
-  const MAINTENANCE_MODE = true;
+  const MAINTENANCE_MODE = false;
 
   const pages = [
     ["Home", "home.html"],
     ["Events", "events.html"],
     ["News", "news.html"],
+    ["Theaters", "theaters.html"],
     ["Social", "social.html"],
     ["Posters", "posters.html"],
     ["Fans", "fans.html"],
     ["Fandom collaboration", "fandom-collaboration.html"],
     ["Timeline", "timeline.html"],
     ["Donation", "donation.html"] 
+  ];
+
+  // Edit the featured coming-soon movie here. mode: false = public; true = private.
+  const inCinemas = {
+    mode: false,
+    title: "THE ANGRY BIRDS MOVIE 3",
+    releaseDate: "JANUARY 20, 2027",
+    venue: "Southwoods Cinemas",
+    venueNote: "Megaworld Cinemas",
+    poster: "assets/theaters/whats-new-release/angry-birds-movie-3.jpg",
+    posterAlt: "The Angry Birds Movie 3 poster"
+  };
+
+  // Image and poster folders are grouped by movie for the gallery filters.
+  const theatersGallery = [
+    {
+      id: "trolls",
+      name: "TROLLS",
+      folder: "trolls",
+      images: [1, 2],
+      posters: [1, 2, 3, 4, 5, 6]
+    },
+    {
+      id: "elemental",
+      name: "ELEMENTAL",
+      folder: "elemental",
+      images: [1, 2],
+      posters: [1, 2]
+    },
+    {
+      id: "angry-birds-movie",
+      name: "THE ANGRY BIRDS MOVIE",
+      folder: "angry-birds-movie",
+      images: [1, 2],
+      posters: [1, 2, 3, 4, 5, 6]
+    }
   ];
 
   // Edit the Fans hero content here. mode: false = active; true = not active.
@@ -353,8 +390,6 @@
         heading: "MEET SILVER – BRIGHT, BOLD, AND READY TO SHINE! ✨",
         releaseDate: "JULY 31. 2026",
         paragraph: "Silver is here with a cheerful smile and endless energy! 🩶✨",
-        buttonText: "VIEW POSTER",
-        buttonLink: "assets/posters/latest/1.jpg"
       },
       {
         image: "assets/posters/latest/2.jpg",
@@ -362,8 +397,6 @@
         heading: "🌼 MEET JUNE 🌼",
         releaseDate: "JULY 26, 2026",
         paragraph: "A Get ready to meet June, bursting with energy, confidence, and a cheerful personality, June is ready to bring new adventures, unforgettable moments, and plenty of fun to the flock.",
-        buttonText: "VIEW POSTER",
-        buttonLink: "assets/posters/latest/2.jpg"
       },
       {
         image: "assets/posters/latest/3.jpg",
@@ -371,8 +404,6 @@
         heading: "A LITTLE CRUSH, A BIG SMILE",
         releaseDate: "JULY 22, 2026",
         paragraph: "Sometimes, the smallest moments can say the biggest things. ❤️ A sweet glance, a shy smile, and a heart full of feelings make every moment unforgettable.",
-        buttonText: "VIEW POSTER",
-        buttonLink: "assets/posters/latest/3.jpg"
       }
     ]
   };
@@ -696,6 +727,294 @@
       imageAlt: "Colorful characters from the PewJay world"
     }
   ];
+
+  function setupInCinemas() {
+    const page = document.querySelector("[data-theaters-page]");
+    if (!page) return;
+    const view = page.querySelector('[data-theaters-view="in-cinemas"]');
+    const isPrivate = inCinemas.mode === true;
+    if (view) {
+      view.hidden = isPrivate;
+      view.setAttribute("aria-hidden", String(isPrivate));
+    }
+    const navLink = page.querySelector('[data-theaters-page-link="in-cinemas"]');
+    if (navLink) navLink.hidden = isPrivate;
+    if (isPrivate) return;
+
+    const title = page.querySelector("[data-in-cinemas-title]");
+    const date = page.querySelector("[data-in-cinemas-date]");
+    const venue = page.querySelector("[data-in-cinemas-venue]");
+    const venueNote = page.querySelector("[data-in-cinemas-venue-note]");
+    const poster = page.querySelector("[data-in-cinemas-poster]");
+    const backdrop = page.querySelector("[data-in-cinemas-backdrop]");
+    if (title) title.textContent = inCinemas.title;
+    if (date) date.textContent = inCinemas.releaseDate;
+    if (venue) venue.textContent = inCinemas.venue;
+    if (venueNote) venueNote.textContent = inCinemas.venueNote;
+    if (poster) {
+      poster.src = inCinemas.poster;
+      poster.alt = inCinemas.posterAlt;
+    }
+    if (backdrop) backdrop.src = inCinemas.poster;
+  }
+
+  function setupTheaters() {
+    const page = document.querySelector("[data-theaters-page]");
+    if (!page) return;
+    const pageNav = page.querySelector(".theaters-section-nav__links");
+    const pageLinks = [...(pageNav?.querySelectorAll("[data-theaters-page-link]") || [])];
+    const views = new Map([...page.querySelectorAll("[data-theaters-view]")].map((view) => [view.dataset.theatersView, view]));
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let activeViewName = "";
+    let viewTransitionTimer;
+    const normalizeViewName = (name) => views.has(name) && !(inCinemas.mode === true && name === "in-cinemas") ? name : "about";
+    const setCurrentView = (name) => {
+      pageLinks.forEach((link) => {
+        if (link.dataset.theatersPageLink === name) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+      document.title = name === "in-cinemas" ? "IN CINEMAS - PEWJAY OFFICIAL" : "ABOUT THEATERS - PEWJAY OFFICIAL";
+    };
+    const showView = (requestedName, { pushHistory = false, animate = true } = {}) => {
+      const name = normalizeViewName(requestedName);
+      const incoming = views.get(name);
+      if (!incoming) return;
+      const hash = `#${name}`;
+      if (pushHistory && location.hash !== hash) history.pushState(null, "", hash);
+      if (activeViewName === name && incoming.classList.contains("is-active")) {
+        setCurrentView(name);
+        if (pushHistory) window.scrollTo(0, 0);
+        return;
+      }
+
+      window.clearTimeout(viewTransitionTimer);
+      const outgoing = views.get(activeViewName);
+      views.forEach((view) => {
+        if (view !== incoming && view !== outgoing) {
+          view.hidden = true;
+          view.setAttribute("aria-hidden", "true");
+          view.classList.remove("is-active", "is-leaving");
+        }
+      });
+      if (outgoing) {
+        outgoing.hidden = false;
+        outgoing.setAttribute("aria-hidden", "true");
+        outgoing.classList.remove("is-active");
+        outgoing.classList.add("is-leaving");
+      }
+      incoming.hidden = false;
+      incoming.setAttribute("aria-hidden", "false");
+      incoming.classList.remove("is-leaving");
+      if (animate && !reducedMotion) {
+        incoming.classList.remove("is-active");
+        void incoming.offsetWidth;
+      }
+      incoming.classList.add("is-active");
+      activeViewName = name;
+      setCurrentView(name);
+      window.scrollTo(0, 0);
+
+      if (outgoing) {
+        if (!animate || reducedMotion) {
+          outgoing.hidden = true;
+          outgoing.classList.remove("is-leaving");
+        } else {
+          viewTransitionTimer = window.setTimeout(() => {
+            outgoing.hidden = true;
+            outgoing.classList.remove("is-leaving");
+          }, 380);
+        }
+      }
+    };
+    const viewFromHash = () => {
+      const requestedName = location.hash.slice(1);
+      const name = normalizeViewName(requestedName);
+      if (location.hash !== `#${name}`) history.replaceState(null, "", `#${name}`);
+      showView(name, { animate: true });
+    };
+
+    const initialName = normalizeViewName(location.hash.slice(1) || "about");
+    views.forEach((view, name) => {
+      const isInitial = name === initialName;
+      view.hidden = !isInitial;
+      view.setAttribute("aria-hidden", String(!isInitial));
+      view.classList.toggle("is-active", isInitial);
+      view.classList.remove("is-leaving");
+    });
+    activeViewName = initialName;
+    if (location.hash !== `#${initialName}`) history.replaceState(null, "", `#${initialName}`);
+    setCurrentView(initialName);
+    pageNav?.addEventListener("click", (event) => {
+      const link = event.target.closest("[data-theaters-page-link]");
+      if (!link || link.hidden) return;
+      event.preventDefault();
+      showView(link.dataset.theatersPageLink, { pushHistory: true, animate: true });
+    });
+    window.addEventListener("popstate", viewFromHash);
+    window.addEventListener("hashchange", viewFromHash);
+
+    const imageCollection = theatersGallery.flatMap((collection) => collection.images.map((number) => ({
+      collection: collection.name,
+      src: `assets/theaters/image/${collection.folder}/${number}.jpg`,
+      alt: `${collection.name} cinema image ${number}`,
+      number
+    })));
+    const aboutImage = page.querySelector("[data-theaters-about-image]");
+    const aboutCaption = page.querySelector("[data-theaters-about-caption]");
+    const aboutIndex = page.querySelector("[data-theaters-about-index]");
+    const aboutNext = page.querySelector("[data-theaters-about-next]");
+    let aboutImageIndex = 0;
+    let aboutSwapTimer;
+    const showAboutImage = (step = 1) => {
+      if (!aboutImage || !imageCollection.length) return;
+      aboutImageIndex = (aboutImageIndex + step + imageCollection.length) % imageCollection.length;
+      const nextImage = imageCollection[aboutImageIndex];
+      aboutImage.classList.add("is-changing");
+      window.clearTimeout(aboutSwapTimer);
+      aboutSwapTimer = window.setTimeout(() => {
+        aboutImage.src = nextImage.src;
+        aboutImage.alt = nextImage.alt;
+        if (aboutCaption) aboutCaption.textContent = nextImage.collection.toUpperCase();
+        if (aboutIndex) aboutIndex.replaceChildren(
+          document.createTextNode(`${String(aboutImageIndex + 1).padStart(2, "0")} `),
+          aboutIndex.querySelector("i"),
+          document.createTextNode(` ${String(imageCollection.length).padStart(2, "0")}`)
+        );
+        window.requestAnimationFrame(() => aboutImage.classList.remove("is-changing"));
+      }, 200);
+    };
+    aboutNext?.addEventListener("click", () => showAboutImage());
+    if (aboutImage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.setInterval(() => {
+        if (!document.hidden) showAboutImage();
+      }, 7200);
+    }
+
+    const heroWord = page.querySelector("[data-theaters-rotating-word]");
+    if (heroWord && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const words = ["ANOTHER WORLD", "A SHARED MOMENT", "PURE MOVIE MAGIC"];
+      let wordIndex = 0;
+      window.setInterval(() => {
+        heroWord.classList.remove("is-in");
+        heroWord.classList.add("is-out");
+        window.setTimeout(() => {
+          wordIndex = (wordIndex + 1) % words.length;
+          heroWord.textContent = words[wordIndex];
+          heroWord.classList.remove("is-out");
+          heroWord.classList.add("is-in");
+        }, 380);
+      }, 3200);
+    }
+
+    const filters = page.querySelector("[data-theater-gallery-filters]");
+    const gallery = page.querySelector("[data-theater-gallery]");
+    if (filters && gallery) {
+      let selectedCollection = "all";
+      const currentIndices = { images: 0, posters: 0 };
+      const collections = [{ id: "all", name: "ALL COLLECTIONS" }, ...theatersGallery.map(({ id, name }) => ({ id, name }))];
+      collections.forEach((collection, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "theaters-gallery__filter";
+        button.dataset.theaterCollection = collection.id;
+        button.setAttribute("aria-pressed", String(index === 0));
+        button.textContent = collection.name;
+        filters.append(button);
+      });
+
+      const getEntries = (type) => {
+        const active = selectedCollection === "all"
+          ? theatersGallery
+          : theatersGallery.filter((collection) => collection.id === selectedCollection);
+        return active.flatMap((collection) => collection[type].map((number) => ({
+          collection: collection.name,
+          src: `assets/theaters/${type === "images" ? "image" : "posters"}/${collection.folder}/${number}.jpg`,
+          alt: `${collection.name} ${type === "images" ? "image" : "poster"} ${number}`,
+          number
+        })));
+      };
+      const getVisibleCount = (type) => {
+        if (window.innerWidth <= 520) return type === "images" ? 1 : 2;
+        if (window.innerWidth <= 760) return type === "images" ? 2 : 3;
+        if (window.innerWidth <= 1000 && type === "posters") return 4;
+        return type === "images" ? 3 : 5;
+      };
+      const updateCarousel = (type) => {
+        const track = gallery.querySelector(`[data-theater-gallery-track="${type}"]`);
+        const count = gallery.querySelector(`[data-theater-gallery-count="${type}"]`);
+        if (!track || !count) return;
+        const entries = getEntries(type);
+        const visibleCount = getVisibleCount(type);
+        const maxIndex = Math.max(0, entries.length - visibleCount);
+        currentIndices[type] = Math.max(0, Math.min(currentIndices[type], maxIndex));
+        const firstCard = track.firstElementChild;
+        const gap = Number.parseFloat(window.getComputedStyle(track).gap) || 0;
+        const cardWidth = firstCard?.getBoundingClientRect().width || 0;
+        track.style.transform = `translateX(-${currentIndices[type] * (cardWidth + gap)}px)`;
+        const start = entries.length ? currentIndices[type] + 1 : 0;
+        const end = Math.min(entries.length, currentIndices[type] + visibleCount);
+        count.textContent = entries.length
+          ? `SHOWING ${String(start).padStart(2, "0")}–${String(end).padStart(2, "0")} OF ${String(entries.length).padStart(2, "0")}`
+          : "NO IMAGES IN THIS COLLECTION YET";
+        gallery.querySelectorAll(`[data-theater-gallery-type="${type}"]`).forEach((button) => {
+          button.disabled = entries.length <= visibleCount;
+        });
+      };
+      const renderGallery = () => {
+        ["images", "posters"].forEach((type) => {
+          const track = gallery.querySelector(`[data-theater-gallery-track="${type}"]`);
+          if (!track) return;
+          track.replaceChildren();
+          getEntries(type).forEach((entry) => {
+            const card = document.createElement("figure");
+            card.className = `theaters-gallery-card${type === "posters" ? " theaters-gallery-card--poster" : ""}`;
+            const image = document.createElement("img");
+            image.src = entry.src;
+            image.alt = entry.alt;
+            image.loading = "lazy";
+            const caption = document.createElement("figcaption");
+            caption.textContent = `${entry.collection.toUpperCase()} · ${type === "images" ? "IMAGE" : "POSTER"} ${String(entry.number).padStart(2, "0")}`;
+            card.append(image, caption);
+            track.append(card);
+          });
+          currentIndices[type] = 0;
+        });
+        requestAnimationFrame(() => {
+          updateCarousel("images");
+          updateCarousel("posters");
+        });
+      };
+
+      filters.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-theater-collection]");
+        if (!button || button.dataset.theaterCollection === selectedCollection) return;
+        selectedCollection = button.dataset.theaterCollection;
+        filters.querySelectorAll("[data-theater-collection]").forEach((filter) => {
+          filter.setAttribute("aria-pressed", String(filter === button));
+        });
+        renderGallery();
+      });
+      gallery.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-theater-gallery-step]");
+        if (!button || button.disabled) return;
+        const type = button.dataset.theaterGalleryType;
+        const entries = getEntries(type);
+        const maxIndex = Math.max(0, entries.length - getVisibleCount(type));
+        currentIndices[type] = Math.max(0, Math.min(maxIndex, currentIndices[type] + Number(button.dataset.theaterGalleryStep)));
+        updateCarousel(type);
+      });
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          updateCarousel("images");
+          updateCarousel("posters");
+        }, 120);
+      }, { passive: true });
+      renderGallery();
+    }
+
+  }
 
   function setupFansHero() {
     const hero = document.querySelector("[data-fans-hero]");
@@ -1597,7 +1916,6 @@
       card.querySelector("[data-poster-latest-heading]").textContent = poster.heading;
       card.querySelector("[data-poster-latest-release]").textContent = formatReleaseDate(poster.releaseDate);
       card.querySelector("[data-poster-latest-paragraph]").textContent = poster.paragraph;
-      setLink(card.querySelector("[data-poster-latest-link]"), poster.buttonText, poster.buttonLink);
       latestList.append(card);
     });
   }
@@ -2010,6 +2328,7 @@
       location.replace("maintenance.html");
       return;
     }
+    setupImageProtection();
     mountSharedRegions();
     setupLocalClock();
     setupNavigation();
@@ -2017,6 +2336,8 @@
     setupIntro();
     setupCookieNotice();
     setupBackToTop();
+    setupInCinemas();
+    setupTheaters();
     setupFansHero();
     setupStoryDeck();
     setupWhatsNew();
@@ -2029,6 +2350,18 @@
     setupPosters();
     setupTimeline();
     setupFandomCollaboration();
+  }
+
+  function setupImageProtection() {
+    const isImageTarget = (target) => target instanceof Element && target.closest("img");
+
+    document.addEventListener("contextmenu", (event) => {
+      if (isImageTarget(event.target)) event.preventDefault();
+    }, true);
+
+    document.addEventListener("dragstart", (event) => {
+      if (isImageTarget(event.target)) event.preventDefault();
+    }, true);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup, { once: true });
