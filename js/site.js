@@ -853,43 +853,6 @@
     window.addEventListener("popstate", viewFromHash);
     window.addEventListener("hashchange", viewFromHash);
 
-    const imageCollection = theatersGallery.flatMap((collection) => collection.images.map((number) => ({
-      collection: collection.name,
-      src: `assets/theaters/image/${collection.folder}/${number}.jpg`,
-      alt: `${collection.name} cinema image ${number}`,
-      number
-    })));
-    const aboutImage = page.querySelector("[data-theaters-about-image]");
-    const aboutCaption = page.querySelector("[data-theaters-about-caption]");
-    const aboutIndex = page.querySelector("[data-theaters-about-index]");
-    const aboutNext = page.querySelector("[data-theaters-about-next]");
-    let aboutImageIndex = 0;
-    let aboutSwapTimer;
-    const showAboutImage = (step = 1) => {
-      if (!aboutImage || !imageCollection.length) return;
-      aboutImageIndex = (aboutImageIndex + step + imageCollection.length) % imageCollection.length;
-      const nextImage = imageCollection[aboutImageIndex];
-      aboutImage.classList.add("is-changing");
-      window.clearTimeout(aboutSwapTimer);
-      aboutSwapTimer = window.setTimeout(() => {
-        aboutImage.src = nextImage.src;
-        aboutImage.alt = nextImage.alt;
-        if (aboutCaption) aboutCaption.textContent = nextImage.collection.toUpperCase();
-        if (aboutIndex) aboutIndex.replaceChildren(
-          document.createTextNode(`${String(aboutImageIndex + 1).padStart(2, "0")} `),
-          aboutIndex.querySelector("i"),
-          document.createTextNode(` ${String(imageCollection.length).padStart(2, "0")}`)
-        );
-        window.requestAnimationFrame(() => aboutImage.classList.remove("is-changing"));
-      }, 200);
-    };
-    aboutNext?.addEventListener("click", () => showAboutImage());
-    if (aboutImage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      window.setInterval(() => {
-        if (!document.hidden) showAboutImage();
-      }, 7200);
-    }
-
     const heroWord = page.querySelector("[data-theaters-rotating-word]");
     if (heroWord && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const words = ["ANOTHER WORLD", "A SHARED MOMENT", "PURE MOVIE MAGIC"];
