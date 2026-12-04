@@ -255,7 +255,7 @@
       description: "Catch The Angry Birds Movie 3 ONLY IN THEATERS on December 23, also available in REALD 3D for an unforgettable big-screen experience!",
       image: "assets/home/what's-new/this-theaters.jpg",
       imagePosition: "center 38%",
-      link: "https://youtu.be/l6sIINzzdGU",
+      link: "https://youtu.be/l6sIINzzdGU?si=K1xjXjPNdfpGQ8vR",
       linkLabel: "WATCH TRAILER",
       linkTarget: "_blank"
     },
