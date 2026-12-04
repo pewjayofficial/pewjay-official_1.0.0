@@ -256,7 +256,7 @@
       image: "assets/home/what's-new/this-theaters.jpg",
       imagePosition: "center 38%",
       link: "https://youtu.be/l6sIINzzdGU",
-      linkLabel: "BOOK TICKETS NOW",
+      linkLabel: "WATCH TRAILER",
       linkTarget: "_blank"
     },
     {
