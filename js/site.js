@@ -239,10 +239,29 @@
   const whatsNew = {
     // false = active/public (show the panel); true = not active/private (hide it).
     mode: false,
-    items: [
+    items: [{
+      subheading: "OUT NOW TICKETS AVAILABLE",
+      releaseDate: "DECEMBER 4, 2026",
+      description: "Get ready for another exciting adventure with The Angry Birds Movie 3! Buy your tickets or book your seats now and experience the fun, laughter, and action on the big screen. Don't miss out!",
+      image: "assets/home/what's-new/book-tickets-now.jpg",
+      imagePosition: "center 38%",
+      link: "https://www.fandango.com/the-angry-birds-movie-3-2026-242404/movie-overview",
+      linkLabel: "BOOK TICKETS NOW",
+      linkTarget: "_blank"
+    },
+    {
+      subheading: "COMES TO THE THEATERS",
+      releaseDate: "NOVEMBER 25, 2026",
+      description: "Catch The Angry Birds Movie 3 ONLY IN THEATERS on December 23, also available in REALD 3D for an unforgettable big-screen experience!",
+      image: "assets/home/what's-new/this-theaters.jpg",
+      imagePosition: "center 38%",
+      link: "https://youtu.be/l6sIINzzdGU",
+      linkLabel: "BOOK TICKETS NOW",
+      linkTarget: "_blank"
+    },
     {
       subheading: 'JISOO — SUN SHOWERS',
-      releaseDate: "November 20, 2026",
+      releaseDate: "NOVEMBER 20, 2026",
       description: 'JISOO’s new single, “Sun Showers,” is out now. Listen to the latest release and enjoy the new music.',
       image: "assets/home/what's-new/jisoo-sun-showers.jpg",
       imagePosition: "center 38%",
@@ -251,8 +270,18 @@
       linkTarget: "_blank"
     },
     {
+      subheading: "GRAND THEFT AUTO VI",
+      releaseDate: "NOVEMBER 19, 2026",
+      description: "Explore the next chapter of the Grand Theft Auto series in Grand Theft Auto VI. Discover the world of Leonida, follow the story of Jason and Lucia, and experience an exciting new era of crime, adventure, and open-world action.",
+      image: "assets/home/what's-new/grand-theft-auto-vi.jpg",
+      imagePosition: "center 38%",
+      link: "https://youtu.be/rz1B4B2yBZY?si=KX47yq_KBNDI5wGy",
+      linkLabel: "WATCH TRAILER",
+      linkTarget: "_blank"
+    },
+    {
       subheading: "LOVE OR ANGER?",
-      releaseDate: "November 17, 2026",
+      releaseDate: "NOVEMBER 17, 2026",
       description: "",
       image: "assets/home/what's-new/angry-birds.jpg",
       imagePosition: "center 48%",
@@ -260,16 +289,6 @@
       linkLabel: "WATCH IT",
       linkTarget: "_blank"
     },
-    {
-      subheading: "GRAND THEFT AUTO VI",
-      releaseDate: "November 19, 2026",
-      description: "Explore the next chapter of the Grand Theft Auto series in Grand Theft Auto VI. Discover the world of Leonida, follow the story of Jason and Lucia, and experience an exciting new era of crime, adventure, and open-world action.",
-      image: "assets/home/what's-new/grand-theft-auto-vi.jpg",
-      imagePosition: "center 38%",
-      link: "https://youtu.be/rz1B4B2yBZY?si=KX47yq_KBNDI5wGy",
-      linkLabel: "WATCH TRAILER",
-      linkTarget: "_blank"
-    }
     ]
   };
 
