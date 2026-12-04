@@ -83,16 +83,13 @@
       image: "assets/new-event-navigation-top/logo-film.png",
       imageAlt: "The Angry Birds Movie 3 logo"
     },
-    release: {
-      artist: "JISOO",
-      title: "SUN SHOWERS", 
-      status: "NOW STREAMING | LISTEN NOW!!!",
-      href: "https://jisoo.lnk.to/SunShowers"
-    },
-    platforms: [
-      ["YouTube Music", "assets/new-event-navigation-top/yt-music-icon.png", "https://music.youtube.com/playlist?list=OLAK5uy_nFUdqnRkJFeoaVi5m04SwVwbziMsMBPto&si=OPaBypiQ7gXfysFm&drli=1"],
-      ["Spotify", "assets/new-event-navigation-top/spotify-icon.png", "https://open.spotify.com/track/43LLlCRgC6fYYqIaXGLmpd"]
-    ]
+    ticket: {
+      title: "THE ANGRY BIRDS MOVIE 3",
+      status: "BUY YOUR TICKETS NOW",
+      label: "BOOK TICKETS NOW",
+      logo: "assets/new-event-navigation-top/fandago-logo.png",
+      href: "https://www.fandango.com/the-angry-birds-movie-3-2026-242404/movie-overview"
+    }
   };
 
   const navigationPromoPrivateMode = navigationPromo.mode;
@@ -114,19 +111,12 @@
   }).join("");
 
   const navigationPromoMarkup = `
-    <div class="site-header__promo" role="group" aria-label="Featured film and music">
+    <div class="site-header__promo" role="group" aria-label="Movie tickets">
       <div class="site-header__promo-film">
         <img src="${navigationPromo.film.image}" alt="${navigationPromo.film.imageAlt}">
       </div>
-      <a class="site-header__promo-release" href="${navigationPromo.release.href}" target="_blank" rel="noopener noreferrer" aria-label="Listen to ${navigationPromo.release.artist} ${navigationPromo.release.title}">
-        <span class="site-header__promo-copy"><small>${navigationPromo.release.artist}</small><strong>${navigationPromo.release.title}</strong><span>${navigationPromo.release.status}</span></span>
-      </a>
-      <div class="site-header__promo-listen">
-        <span>LISTEN NOW</span>
-        <div class="site-header__promo-platforms">
-          ${navigationPromo.platforms.map(([name, image, href]) => `<a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="Listen on ${name}"><img src="${image}" alt=""></a>`).join("")}
-        </div>
-      </div>
+      <span class="site-header__promo-copy"><small>${navigationPromo.ticket.status}</small><strong>${navigationPromo.ticket.title}</strong></span>
+      <a class="site-header__promo-ticket" href="${navigationPromo.ticket.href}" target="_blank" rel="noopener noreferrer" aria-label="${navigationPromo.ticket.label} for ${navigationPromo.ticket.title} at ${navigationPromo.ticket.status}"><img class="site-header__promo-ticket-logo" src="${navigationPromo.ticket.logo}" alt=""><span>${navigationPromo.ticket.label}</span></a>
     </div>`;
 
   const topNavigationPromoMarkup = navigationPromoPrivateMode ? "" : navigationPromoMarkup;
@@ -134,19 +124,15 @@
   const navigationPromoStyles = `
     :root { --site-promo-height: ${navigationPromoPrivateMode ? "0px" : "54px"}; --site-nav-height: 86px; --site-header-height: calc(var(--site-promo-height) + var(--site-nav-height)); }
     .site-header { display: flex; height: var(--site-header-height); flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: 0; }
-    .site-header__promo { display: ${navigationPromoPrivateMode ? "none" : "flex"}; width: 100%; height: var(--site-promo-height); min-height: 0; flex: 0 0 auto; align-items: center; justify-content: center; gap: clamp(68px, 8vw, 120px); padding: 4px var(--page-gutter); border: 0; border-bottom: 1px solid rgba(48, 30, 56, .2); border-radius: 0; color: #24172d; background: linear-gradient(90deg, #f4a900, #ffd126 50%, #f4a900); }
+    .site-header__promo { display: ${navigationPromoPrivateMode ? "none" : "flex"}; width: 100%; height: var(--site-promo-height); min-height: 0; flex: 0 0 auto; align-items: center; justify-content: center; gap: clamp(38px, 7vw, 100px); padding: 4px var(--page-gutter); border: 0; border-bottom: 1px solid rgba(48, 30, 56, .2); border-radius: 0; color: #24172d; background: linear-gradient(90deg, #f4a900, #ffd126 50%, #f4a900); }
     .site-header__promo-film { display: flex; min-width: 0; align-items: center; justify-content: flex-start; }
     .site-header__promo-film img { width: min(100%, 190px); max-height: 42px; object-fit: contain; }
-    .site-header__promo-release { display: flex; min-width: 0; align-items: center; justify-content: center; gap: 10px; color: #24172d; }
     .site-header__promo-copy { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 1px; line-height: 1.2; text-align: center; }
     .site-header__promo-copy small { color: #57375f; font-size: 8px; font-weight: 700; letter-spacing: .17em; }
     .site-header__promo-copy strong { overflow: hidden; color: #24172d; font-size: 13px; font-weight: 800; letter-spacing: .09em; text-overflow: ellipsis; white-space: nowrap; }
-    .site-header__promo-copy > span { color: #57375f; font-size: 7px; font-weight: 700; letter-spacing: .1em; }
-    .site-header__promo-listen { display: flex; flex-direction: column; align-items: center; gap: 2px; color: #34203d; font-size: 8px; font-weight: 800; letter-spacing: .14em; white-space: nowrap; }
-    .site-header__promo-platforms { display: flex; align-items: center; gap: 7px; }
-    .site-header__promo-platforms a { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid rgba(48, 30, 56, .17); border-radius: 50%; background: rgba(255, 255, 255, .28); transition: transform .2s ease, background .2s ease; }
-    .site-header__promo-platforms a:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .55); }
-    .site-header__promo-platforms img { width: 20px; height: 20px; object-fit: contain; }
+    .site-header__promo-ticket { display: inline-flex; min-height: 34px; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; border: 1px solid rgba(48, 30, 56, .42); border-radius: 999px; color: #24172d; background: rgba(255, 255, 255, .3); font-size: 9px; font-weight: 800; letter-spacing: .1em; white-space: nowrap; transition: transform .2s ease, background .2s ease; }
+    .site-header__promo-ticket:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .62); }
+    .site-header__promo-ticket-logo { width: 76px; height: 18px; object-fit: contain; }
     .site-header__row { display: flex; width: 100%; height: var(--site-nav-height); flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--page-gutter); }
     .nav-overlay { padding-top: calc(var(--site-header-height) + 16px); }
     .subpage-main { padding-top: var(--site-header-height); }
@@ -154,36 +140,30 @@
     @media (max-width: 760px) {
       :root { --site-promo-height: ${navigationPromoPrivateMode ? "0px" : "46px"}; --site-nav-height: 75px; }
       .site-header__row { gap: 11px; }
-      .site-header__promo { gap: clamp(30px, 6vw, 46px); }
+      .site-header__promo { gap: clamp(16px, 4vw, 32px); }
       .site-header__promo-film img { width: min(100%, 82px); max-height: 30px; }
-      .site-header__promo-copy small { font-size: 7px; }
-      .site-header__promo-copy strong { font-size: 10px; }
-      .site-header__promo-copy > span { display: none; }
-      .site-header__promo-listen { flex-direction: row; gap: 5px; }
-      .site-header__promo-listen > span { display: none; }
-      .site-header__promo-platforms { gap: 4px; }
-      .site-header__promo-platforms a { width: 23px; height: 23px; }
-      .site-header__promo-platforms img { width: 16px; height: 16px; }
+      .site-header__promo-copy small { font-size: 6px; }
+      .site-header__promo-copy strong { font-size: 9px; }
+      .site-header__promo-ticket { min-height: 30px; gap: 5px; padding: 0 9px; font-size: 8px; }
       .story-panel { padding-top: calc(103px + var(--site-promo-height)); }
     }
     @media (max-width: 480px) {
-      .site-header__promo { gap: clamp(16px, 5vw, 24px); }
+      .site-header__promo { gap: 10px; }
       .site-header__promo-film img { width: min(100%, 58px); max-height: 25px; }
-      .site-header__promo-release { gap: 6px; }
-      .site-header__promo-copy small { font-size: 6px; }
-      .site-header__promo-copy strong { font-size: 9px; }
-      .site-header__promo-platforms { gap: 3px; }
-      .site-header__promo-platforms a { width: 20px; height: 20px; }
-      .site-header__promo-platforms img { width: 14px; height: 14px; }
+      .site-header__promo-copy small { font-size: 5px; letter-spacing: .1em; }
+      .site-header__promo-copy strong { font-size: 8px; letter-spacing: .04em; }
+      .site-header__promo-ticket { min-height: 27px; gap: 4px; padding: 0 7px; font-size: 7px; letter-spacing: .04em; }
+      .site-header__promo-ticket-logo { width: 43px; height: 14px; }
     }
     @media (max-width: 360px) {
       :root { --page-gutter: 14px; }
       .site-header__row { gap: 7px; }
-      .site-header__promo { gap: 13px; }
-      .site-header__promo-film img { width: 42px; }
-      .site-header__promo-copy strong { font-size: 8px; }
-      .site-header__promo-platforms a { width: 18px; height: 18px; }
-      .site-header__promo-platforms img { width: 12px; height: 12px; }
+      .site-header__promo { gap: 7px; }
+      .site-header__promo-film img { width: 36px; }
+      .site-header__promo-copy small { font-size: 4px; }
+      .site-header__promo-copy strong { font-size: 7px; }
+      .site-header__promo-ticket { gap: 3px; padding: 0 5px; font-size: 6px; }
+      .site-header__promo-ticket-logo { width: 34px; height: 12px; }
     }
   `;
 
