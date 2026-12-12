@@ -1,0 +1,789 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Read the PewJay Official Terms of Service, including information about the independent creative platform, artwork, community, and social channels.">
+  <title>TERMS OF SERVICE</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/site.js" defer></script>
+  <style>
+    .terms-hero { min-height: 430px; padding-top: 120px; padding-bottom: 64px; background-image: linear-gradient(90deg, rgba(5,13,23,.94) 0%, rgba(5,13,23,.82) 38%, rgba(5,13,23,.38) 100%), linear-gradient(0deg, rgba(5,13,23,.56), transparent 60%), url("assets/home/bg.jpg"); background-position: center, center, center 43%; background-size: cover; background-repeat: no-repeat; }
+    .terms-hero .page-hero__copy { max-width: 900px; }
+    .terms-hero .page-hero__copy h1 { font-size: clamp(46px, 7vw, 82px); }
+    .terms-hero .page-hero__copy h1 span { color: #84dfff; }
+    .terms-hero .page-hero__copy > p:not(.eyebrow) { max-width: 700px; }
+    .terms-meta { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 24px; color: #a9bfd2; font-size: 11px; }
+    .terms-meta strong { color: #eaf5ff; font-weight: 600; }
+    .terms-layout { display: grid; grid-template-columns: minmax(210px, 270px) minmax(0, 1fr); align-items: start; gap: clamp(28px, 5vw, 72px); max-width: 1380px; margin: 0 auto; padding: 66px var(--page-gutter) 100px; }
+    .terms-toc { position: sticky; top: 104px; max-height: calc(100vh - 130px); overflow: auto; padding: 22px 18px; border: 1px solid rgba(139,186,226,.15); border-radius: 14px; background: rgba(12,25,41,.68); scrollbar-width: thin; scrollbar-color: rgba(132,223,255,.35) transparent; }
+    .terms-toc__label { margin: 0 0 12px; color: #84dfff; font-size: 9px; font-weight: 700; letter-spacing: .18em; }
+    .terms-toc ol { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+    .terms-toc a { display: block; padding: 5px 7px; border-radius: 6px; color: #a9b9ca; font-size: 10px; line-height: 1.45; transition: color .2s ease, background .2s ease; }
+    .terms-toc a:hover, .terms-toc a:focus-visible { color: #eaf8ff; background: rgba(90,181,228,.12); }
+    .terms-document { min-width: 0; padding: clamp(24px, 4vw, 52px); border: 1px solid rgba(139,186,226,.15); border-radius: 18px; background: linear-gradient(145deg, rgba(13,29,47,.92), rgba(7,16,29,.94)); box-shadow: 0 28px 80px rgba(0,0,0,.16); color: #cfdae7; font-size: 13px; line-height: 1.85; overflow-wrap: anywhere; }
+    .terms-document h2 { margin: 46px 0 14px; padding-top: 20px; border-top: 1px solid rgba(139,186,226,.14); color: #f0f7ff; font-size: clamp(18px, 2vw, 24px); font-weight: 600; letter-spacing: -.035em; line-height: 1.35; scroll-margin-top: 105px; }
+    .terms-document h2.terms-intro-heading { margin-top: 30px; padding-top: 0; border-top: 0; color: #f0f7ff; }
+    .terms-document h2.terms-notice-title { margin-top: 28px; padding: 12px 15px; border: 1px solid rgba(255,196,107,.25); border-radius: 9px; background: rgba(183,123,36,.1); color: #ffd591; font-size: 13px; letter-spacing: .12em; }
+    .terms-document h3 { margin: 26px 0 8px; color: #9ee4ff; font-size: 15px; font-weight: 600; line-height: 1.5; scroll-margin-top: 105px; }
+    .terms-document h2 + h3 { margin-top: 14px; }
+    .terms-document p { margin: 0 0 16px; }
+    .terms-document h2 + p, .terms-document h3 + p { margin-top: 0; }
+    .terms-document ul { display: grid; gap: 8px; margin: 0 0 19px; padding-left: 20px; }
+    .terms-document li { padding-left: 3px; }
+    .terms-document li::marker { color: #75d4ff; }
+    .terms-document a { color: #91ddff; text-decoration: underline; text-decoration-color: rgba(145,221,255,.4); text-underline-offset: 3px; }
+    .terms-document a:hover { color: #d2f3ff; text-decoration-color: currentColor; }
+    .terms-profile { display: grid; grid-template-columns: minmax(90px, 130px) minmax(0, 1fr); align-items: center; gap: 12px; margin: 0 0 9px !important; padding: 11px 13px; border: 1px solid rgba(139,186,226,.13); border-radius: 9px; background: rgba(255,255,255,.025); }
+    .terms-profile strong { color: #f0f7ff; font-size: 12px; }
+    .terms-profile a { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: 11px; overflow-wrap: anywhere; }
+    .terms-profile i { flex: 0 0 auto; font-size: 9px; }
+    .terms-document > :first-child { margin-top: 0; }
+    @media (max-width: 850px) {
+      .terms-layout { grid-template-columns: 1fr; gap: 18px; padding-top: 34px; }
+      .terms-toc { position: static; max-height: 230px; }
+      .terms-toc ol { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 560px) {
+      .terms-hero { min-height: 370px; }
+      .terms-document { padding: 22px 18px; font-size: 12px; }
+      .terms-profile { grid-template-columns: 1fr; gap: 3px; }
+      .terms-toc ol { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .site-header, .terms-hero, .terms-toc, .page-transition, .back-to-top, [data-site-footer] { display: none !important; }
+      body, .terms-document { color: #111 !important; background: #fff !important; box-shadow: none !important; }
+      .terms-layout { display: block; padding: 0; }
+      .terms-document { border: 0; }
+      .terms-document h2, .terms-document h3, .terms-document p, .terms-document li { color: #111 !important; }
+      .terms-document a { color: #111 !important; }
+    }
+  </style>
+</head>
+<body class="page page-subpage page-terms" data-page="terms-of-service">
+  <div data-site-header></div>
+  <div class="page-transition is-visible" id="pageTransition" aria-hidden="true">
+    <div class="transition-mark"><span></span><span></span><span></span></div>
+    <img src="assets/logo-name.png" alt="">
+    <p>LOADING PEWJAY</p>
+  </div>
+  <main class="subpage-main terms-main">
+    <section class="page-hero terms-hero" aria-labelledby="termsTitle">
+      <div class="page-hero__copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> PEWJAY OFFICIAL / ABOUT &amp; LEGAL</p>
+        <h1 id="termsTitle">TERMS OF<br><span>SERVICE</span></h1>
+        <p>This agreement explains the rules for visiting the PewJay Official website and engaging with its creative work and community.</p>
+        <div class="terms-meta">
+          <span><strong>Effective:</strong> December 12, 2026</span>
+          <span><strong>Last updated:</strong> December 12, 2026</span>
+        </div>
+      </div>
+    </section>
+    <section class="terms-layout" aria-label="Terms of Service">
+      <aside class="terms-toc">
+        <p class="terms-toc__label">IN THIS DOCUMENT</p>
+        <nav aria-label="Terms of Service contents"><ol>
+            <li><a href="#definitions-and-interpretation">1. DEFINITIONS AND INTERPRETATION</a></li>
+            <li><a href="#acceptance-of-terms">2. ACCEPTANCE OF TERMS</a></li>
+            <li><a href="#about-pewjay-official">3. ABOUT PEWJAY OFFICIAL</a></li>
+            <li><a href="#right-to-access-and-use-the-website">4. RIGHT TO ACCESS AND USE THE WEBSITE</a></li>
+            <li><a href="#website-content-and-creative-materials">5. WEBSITE CONTENT AND CREATIVE MATERIALS</a></li>
+            <li><a href="#copyright-and-intellectual-property">6. COPYRIGHT AND INTELLECTUAL PROPERTY</a></li>
+            <li><a href="#fan-art-and-third-party-intellectual-property">7. FAN ART AND THIRD-PARTY INTELLECTUAL PROPERTY</a></li>
+            <li><a href="#artwork-sketching-and-animation">8. ARTWORK, SKETCHING, AND ANIMATION</a></li>
+            <li><a href="#user-conduct-and-community-guidelines">9. USER CONDUCT AND COMMUNITY GUIDELINES</a></li>
+            <li><a href="#user-submissions-and-contributions">10. USER SUBMISSIONS AND CONTRIBUTIONS</a></li>
+            <li><a href="#collaborations-and-creative-projects">11. COLLABORATIONS AND CREATIVE PROJECTS</a></li>
+            <li><a href="#livestreaming-and-video-content">12. LIVESTREAMING AND VIDEO CONTENT</a></li>
+            <li><a href="#social-media-platforms">13. SOCIAL MEDIA PLATFORMS</a></li>
+            <li><a href="#website-availability-and-maintenance">14. WEBSITE AVAILABILITY AND MAINTENANCE</a></li>
+            <li><a href="#website-security-and-acceptable-technology-use">15. WEBSITE SECURITY AND ACCEPTABLE TECHNOLOGY USE</a></li>
+            <li><a href="#donations-and-voluntary-support">16. DONATIONS AND VOLUNTARY SUPPORT</a></li>
+            <li><a href="#commissions-and-paid-creative-services">17. COMMISSIONS AND PAID CREATIVE SERVICES</a></li>
+            <li><a href="#third-party-websites-and-external-services">18. THIRD-PARTY WEBSITES AND EXTERNAL SERVICES</a></li>
+            <li><a href="#privacy-and-personal-information">19. PRIVACY AND PERSONAL INFORMATION</a></li>
+            <li><a href="#cookies-and-website-technologies">20. COOKIES AND WEBSITE TECHNOLOGIES</a></li>
+            <li><a href="#disclaimers">21. DISCLAIMERS</a></li>
+            <li><a href="#limitation-of-liability">22. LIMITATION OF LIABILITY</a></li>
+            <li><a href="#suspension-and-termination">23. SUSPENSION AND TERMINATION</a></li>
+            <li><a href="#copyright-complaints-and-intellectual-property-reports">24. COPYRIGHT COMPLAINTS AND INTELLECTUAL PROPERTY REPORTS</a></li>
+            <li><a href="#changes-to-these-terms">25. CHANGES TO THESE TERMS</a></li>
+            <li><a href="#governing-law-and-dispute-resolution">26. GOVERNING LAW AND DISPUTE RESOLUTION</a></li>
+            <li><a href="#general-provisions">27. GENERAL PROVISIONS</a></li>
+            <li><a href="#contact-and-communication">28. CONTACT AND COMMUNICATION</a></li>
+            <li><a href="#final-acknowledgment">29. FINAL ACKNOWLEDGMENT</a></li>
+        </ol></nav>
+      </aside>
+      <article class="terms-document">
+        <p>WELCOME TO PEWJAY OFFICIAL!</p>
+        <p>Welcome to PewJay Official! These Terms of Service (&quot;Terms,&quot; &quot;Terms of Service,&quot; or &quot;Agreement&quot;) establish the rules, conditions, responsibilities, and guidelines governing your access to and use of the PewJay Official website, its pages, features, digital content, creative materials, online activities, community interactions, and associated services.</p>
+        <p>PewJay Official is an independent creative platform dedicated to digital art, traditional sketching, animation, livestreaming, programming, creative projects, entertainment-related content, fandom activities, and other artistic interests.</p>
+        <p>These Terms are intended to protect the website, its creator, visitors, contributors, collaborators, and intellectual property while establishing a respectful and enjoyable online environment.</p>
+        <p>By accessing, browsing, viewing, interacting with, submitting content to, or otherwise using the PewJay Official website, you acknowledge that you have read, understood, and agreed to follow these Terms of Service.</p>
+        <p>If you do not agree with these Terms, you should discontinue accessing or using the website.</p>
+        <p>Please read this document carefully before using the website.</p>
+        <h2 class="terms-notice-title">IMPORTANT NOTICE</h2>
+        <p>PewJay Official is an independently operated creative website. It is not an official website, subsidiary, representative, partner, or authorized platform of DreamWorks Animation, Pixar Animation Studios, Rovio Entertainment, Disney, or any other entertainment company unless an official partnership is expressly announced.</p>
+        <p>All third-party trademarks, characters, logos, names, artwork, and other intellectual property remain the property of their respective owners.</p>
+        <p>These Terms apply to the PewJay Official website and its associated activities, except where separate terms are provided for a particular project, event, service, or transaction.</p>
+        <h2 id="definitions-and-interpretation">1. DEFINITIONS AND INTERPRETATION</h2>
+        <p>For the purposes of these Terms, the following definitions shall apply.</p>
+        <h3>1.1. &quot;PewJay Official&quot; refers to the independent creative website, its creator, its website identity, and its associated creative activities.</h3>
+        <h3>1.2. &quot;Website&quot; refers to the PewJay Official website, including its homepage, internal pages, subpages, galleries, timelines, news sections, events, social media pages, and other accessible website content.</h3>
+        <h3>1.3. &quot;Creator&quot; refers to the individual responsible for developing, maintaining, managing, designing, publishing, and operating PewJay Official.</h3>
+        <h3>1.4. &quot;Visitor&quot; refers to any individual who accesses, browses, views, or interacts with the website.</h3>
+        <h3>1.5. &quot;User&quot; refers to any visitor, contributor, participant, collaborator, or individual interacting with PewJay Official.</h3>
+        <h3>1.6. &quot;Content&quot; refers to any material published, displayed, distributed, submitted, or otherwise made available through the website.</h3>
+        <h3>1.7. &quot;Original Artwork&quot; refers to artwork, illustrations, sketches, digital drawings, designs, animations, graphics, logos, and other creative materials independently produced by PewJay Official.</h3>
+        <h3>1.8. &quot;Fan Art&quot; refers to unofficial artistic creations inspired by existing entertainment properties, fictional characters, movies, television programs, games, and other copyrighted works.</h3>
+        <h3>1.9. &quot;Third-Party Content&quot; refers to materials, services, websites, applications, trademarks, or other resources owned or operated by individuals or organizations other than PewJay Official.</h3>
+        <h3>1.10. &quot;Social Media Platforms&quot; refers to external social networking services connected to or referenced by PewJay Official.</h3>
+        <h3>1.11. &quot;User Submission&quot; refers to content voluntarily submitted by a visitor or user, including artwork, photographs, videos, comments, suggestions, feedback, and collaboration materials.</h3>
+        <h3>1.12. &quot;Services&quot; refers to the website&#39;s available features, creative activities, publications, digital resources, announcements, community interactions, and other activities associated with PewJay Official.</h3>
+        <h3>1.13. &quot;Donation&quot; refers to voluntary financial support provided to PewJay Official without an automatic entitlement to a product, service, reward, or financial return.</h3>
+        <h3>1.14. &quot;Collaboration&quot; refers to an agreed creative activity involving PewJay Official and another individual, artist, creator, organization, or project participant.</h3>
+        <h3>1.15. &quot;Applicable Law&quot; refers to the laws and regulations that apply to the use and operation of the website.</h3>
+        <h2 id="acceptance-of-terms">2. ACCEPTANCE OF TERMS</h2>
+        <h3>2.1. Agreement to These Terms</h3>
+        <p>By accessing or using the PewJay Official website, you acknowledge that these Terms apply to your use of the website.</p>
+        <p>Your continued use of the website following the publication of updated Terms may constitute acceptance of the revised Terms, subject to applicable law.</p>
+        <h3>2.2. Eligibility</h3>
+        <p>You must have the legal capacity or appropriate permission to use the website and participate in activities that require an agreement.</p>
+        <p>If you are under the age of majority in your country or jurisdiction, you should review these Terms with a parent or legal guardian.</p>
+        <p>Certain activities involving payments, donations, purchases, contracts, or personal information may require additional parental or guardian involvement.</p>
+        <h3>2.3. Understanding the Agreement</h3>
+        <p>You are responsible for reading these Terms and understanding the general conditions governing the website.</p>
+        <p>If you have questions regarding any provision, you may contact PewJay Official through its available communication channels.</p>
+        <h3>2.4. Additional Agreements</h3>
+        <p>Certain activities may have additional requirements.</p>
+        <h2 class="terms-intro-heading">These may include:</h2>
+        <ul>
+        <li>Art collaborations.</li>
+        <li>Creative commissions.</li>
+        <li>Special events.</li>
+        <li>Livestream activities.</li>
+        <li>Contests and community activities.</li>
+        <li>Donations.</li>
+        <li>Promotional campaigns.</li>
+        <li>Digital services.</li>
+        <li>Other individually arranged projects.</li>
+        </ul>
+        <p>Where separate terms apply, those terms should be read together with this Agreement.</p>
+        <h2 id="about-pewjay-official">3. ABOUT PEWJAY OFFICIAL</h2>
+        <h3>3.1. Website Purpose</h3>
+        <p>PewJay Official is an independent creative platform established to showcase, organize, publish, and share artistic and digital projects.</p>
+        <h2 class="terms-intro-heading">Its primary interests include:</h2>
+        <ul>
+        <li>Digital illustration.</li>
+        <li>Traditional sketching.</li>
+        <li>Character artwork.</li>
+        <li>Animation.</li>
+        <li>Video editing.</li>
+        <li>Creative storytelling.</li>
+        <li>Livestreaming.</li>
+        <li>Programming and website development.</li>
+        <li>Entertainment-related content.</li>
+        <li>Fandom discussions.</li>
+        <li>Creative collaborations.</li>
+        <li>Community announcements.</li>
+        <li>Personal creative projects.</li>
+        </ul>
+        <h3>3.2. Independent Creative Identity</h3>
+        <p>PewJay Official operates under its own creative identity and branding.</p>
+        <p>The website may reference entertainment companies, fictional characters, animated movies, video games, and other creative properties for commentary, appreciation, discussion, and fan-related activities.</p>
+        <p>Such references do not automatically establish an official relationship with the respective intellectual property owners.</p>
+        <h3>3.3. Website Ownership</h3>
+        <p>The PewJay Official website is independently developed and maintained.</p>
+        <p>Its website design, original branding, original written materials, original graphics, original code, and other original creative elements are protected by applicable intellectual property laws.</p>
+        <h3>3.4. Changes in Activities</h3>
+        <p>PewJay Official may introduce new creative activities, features, projects, or website sections.</p>
+        <p>The creator may also discontinue, reorganize, redesign, or replace existing activities when necessary.</p>
+        <h2 id="right-to-access-and-use-the-website">4. RIGHT TO ACCESS AND USE THE WEBSITE</h2>
+        <h3>4.1. Permission to Access</h3>
+        <p>PewJay Official grants visitors a limited, personal, non-exclusive, non-transferable, and revocable permission to access and use the publicly available website for lawful purposes.</p>
+        <h3>4.2. Permitted Activities</h3>
+        <h2 class="terms-intro-heading">Visitors may:</h2>
+        <ul>
+        <li>Browse publicly available website pages.</li>
+        <li>View published digital artwork.</li>
+        <li>Read announcements and updates.</li>
+        <li>View creative projects.</li>
+        <li>Access publicly available galleries.</li>
+        <li>Visit linked social media profiles.</li>
+        <li>Share links to publicly accessible website pages.</li>
+        <li>Participate in permitted community activities.</li>
+        <li>Contact PewJay Official through available communication channels.</li>
+        <li>Enjoy publicly available creative materials.</li>
+        </ul>
+        <h3>4.3. Restrictions</h3>
+        <h2 class="terms-intro-heading">Unless expressly authorized by the creator or permitted by applicable law, visitors may not:</h2>
+        <ul>
+        <li>Reproduce the entire website.</li>
+        <li>Republish original artwork as their own.</li>
+        <li>Sell original PewJay Official materials without permission.</li>
+        <li>Copy website source code for unauthorized redistribution.</li>
+        <li>Remove copyright notices or ownership information.</li>
+        <li>Misrepresent the creator&#39;s identity.</li>
+        <li>Use the website to distribute malicious content.</li>
+        <li>Interfere with website functionality.</li>
+        <li>Exploit website vulnerabilities.</li>
+        <li>Use website content for unlawful activities.</li>
+        </ul>
+        <h3>4.4. No Transfer of Ownership</h3>
+        <p>Accessing the website does not transfer ownership of any artwork, design, logo, written material, or other intellectual property.</p>
+        <p>All rights not expressly granted remain with their respective owners.</p>
+        <h2 id="website-content-and-creative-materials">5. WEBSITE CONTENT AND CREATIVE MATERIALS</h2>
+        <h3>5.1. General Content</h3>
+        <h2 class="terms-intro-heading">The website may contain different categories of creative materials, including:</h2>
+        <ul>
+        <li>Digital artwork.</li>
+        <li>Sketches.</li>
+        <li>Illustrations.</li>
+        <li>Animations.</li>
+        <li>Posters.</li>
+        <li>Promotional graphics.</li>
+        <li>Photographs.</li>
+        <li>Videos.</li>
+        <li>Livestream recordings.</li>
+        <li>Written announcements.</li>
+        <li>News updates.</li>
+        <li>Creative timelines.</li>
+        <li>Fandom projects.</li>
+        <li>Website graphics.</li>
+        <li>Programming projects.</li>
+        </ul>
+        <h3>5.2. Original Content</h3>
+        <p>Original materials created by PewJay Official remain the intellectual property of their respective creator, subject to applicable law.</p>
+        <h3>5.3. Published Content</h3>
+        <p>PewJay Official may publish creative materials through its website and associated social media accounts.</p>
+        <p>Publication does not mean that the materials become available for unrestricted commercial use.</p>
+        <h3>5.4. Content Accuracy</h3>
+        <p>The creator attempts to provide accurate and understandable information.</p>
+        <p>However, certain materials may contain personal opinions, creative interpretations, predictions, fan theories, or unofficial announcements.</p>
+        <p>Visitors should distinguish between officially confirmed information and independently created or speculative content.</p>
+        <h3>5.5. Creative Changes</h3>
+        <p>Artwork, projects, graphics, and other materials may be revised, updated, replaced, or removed.</p>
+        <p>The creator is not required to preserve every previously published version indefinitely.</p>
+        <h2 id="copyright-and-intellectual-property">6. COPYRIGHT AND INTELLECTUAL PROPERTY</h2>
+        <h3>6.1. Copyright Ownership</h3>
+        <p>All original materials created by PewJay Official remain protected by applicable copyright and intellectual property laws.</p>
+        <h2 class="terms-intro-heading">These may include:</h2>
+        <ul>
+        <li>Original illustrations.</li>
+        <li>Original digital paintings.</li>
+        <li>Original sketches.</li>
+        <li>Original character designs.</li>
+        <li>Original animation projects.</li>
+        <li>Original promotional graphics.</li>
+        <li>Original website layouts.</li>
+        <li>Original logos and branding.</li>
+        <li>Original written descriptions.</li>
+        <li>Original website source code.</li>
+        <li>Original project documentation.</li>
+        </ul>
+        <h3>6.2. No Unauthorized Reproduction</h3>
+        <p>Visitors must not reproduce, distribute, publicly display, modify, sell, or commercially exploit original PewJay Official content without the appropriate authorization.</p>
+        <h3>6.3. Attribution</h3>
+        <p>When sharing authorized PewJay Official artwork or other creative materials, appropriate credit should be provided.</p>
+        <h2 class="terms-intro-heading">Where possible, include:</h2>
+        <h2 class="terms-intro-heading">Creator: PewJay Official</h2>
+        <h2 class="terms-intro-heading">Original Source: PewJay Official website</h2>
+        <p>Social Media: @PewJay_Art</p>
+        <p>Providing credit does not automatically grant permission to use content in ways that require authorization.</p>
+        <h3>6.4. Commercial Use</h3>
+        <p>Commercial use of original artwork, branding, graphics, or other protected materials requires prior permission from the relevant rights holder unless otherwise permitted by law.</p>
+        <h3>6.5. Plagiarism</h3>
+        <p>Presenting another person&#39;s original creative work as your own is prohibited.</p>
+        <h3>6.6. Copyright Notices</h3>
+        <p>The creator may include copyright notices, ownership statements, and other identifying information on published materials.</p>
+        <p>Visitors should not intentionally remove or alter these notices to misrepresent ownership.</p>
+        <h2 id="fan-art-and-third-party-intellectual-property">7. FAN ART AND THIRD-PARTY INTELLECTUAL PROPERTY</h2>
+        <h3>7.1. Fan Art Activities</h3>
+        <p>PewJay Official may publish unofficial fan art and creative projects inspired by existing entertainment properties.</p>
+        <h2 class="terms-intro-heading">These may include, but are not limited to:</h2>
+        <ul>
+        <li>DreamWorks Trolls.</li>
+        <li>Pixar Elemental.</li>
+        <li>Angry Birds.</li>
+        <li>Other animated movies.</li>
+        <li>Television programs.</li>
+        <li>Video games.</li>
+        <li>Fictional characters.</li>
+        <li>Other entertainment-related properties.</li>
+        </ul>
+        <h3>7.2. Third-Party Ownership</h3>
+        <p>All third-party characters, trademarks, logos, original movie materials, and other protected properties remain the property of their respective copyright and trademark owners.</p>
+        <h3>7.3. No Official Affiliation</h3>
+        <p>Unless expressly announced, PewJay Official is not affiliated with, sponsored by, endorsed by, or officially connected to the companies or intellectual property owners referenced in its fan-related content.</p>
+        <h3>7.4. Unofficial Creative Works</h3>
+        <p>Fan art and fan-made projects are independent creative interpretations.</p>
+        <p>They should not be presented as official movie releases, licensed products, company announcements, or authorized entertainment productions.</p>
+        <h3>7.5. Third-Party Rights</h3>
+        <p>PewJay Official respects the intellectual property rights of other creators and organizations.</p>
+        <p>If a legitimate copyright concern is raised, the creator may review the material and take appropriate action.</p>
+        <h3>7.6. Fan Content Permissions</h3>
+        <p>Permission to view fan art does not automatically authorize commercial reproduction, redistribution, or other uses.</p>
+        <p>Visitors should seek permission from the relevant rights holder when required.</p>
+        <h2 id="artwork-sketching-and-animation">8. ARTWORK, SKETCHING, AND ANIMATION</h2>
+        <h3>8.1. Digital Art</h3>
+        <p>PewJay Official may showcase digital illustrations, paintings, character designs, backgrounds, and other digital creative works.</p>
+        <h3>8.2. Traditional Sketching</h3>
+        <p>The website may also display traditional sketches, drawings, pencil illustrations, and other handmade artwork.</p>
+        <h3>8.3. Animation Projects</h3>
+        <p>Animation materials may include short clips, animated scenes, character movements, visual effects, and independently developed creative sequences.</p>
+        <h3>8.4. Creative Development</h3>
+        <p>Certain projects may be works in progress.</p>
+        <p>Their appearance, storyline, characters, design, and production schedule may change during development.</p>
+        <h3>8.5. Project Availability</h3>
+        <p>The creator does not guarantee that every announced artwork or animation project will be completed or published.</p>
+        <h3>8.6. Unauthorized Use</h3>
+        <p>Visitors may not claim ownership of original artwork or animation produced by PewJay Official.</p>
+        <h2 id="user-conduct-and-community-guidelines">9. USER CONDUCT AND COMMUNITY GUIDELINES</h2>
+        <p>Visitors are expected to behave respectfully when interacting with PewJay Official.</p>
+        <h3>9.1. Respectful Communication</h3>
+        <p>Users should communicate respectfully and avoid abusive, threatening, discriminatory, or intentionally harmful behavior.</p>
+        <h3>9.2. Prohibited Conduct</h3>
+        <h2 class="terms-intro-heading">The following activities are prohibited:</h2>
+        <ul>
+        <li>Harassment.</li>
+        <li>Bullying.</li>
+        <li>Threats.</li>
+        <li>Impersonation.</li>
+        <li>Fraudulent representations.</li>
+        <li>Copyright infringement.</li>
+        <li>Unauthorized distribution of private information.</li>
+        <li>Spam.</li>
+        <li>Malicious links.</li>
+        <li>Scams.</li>
+        <li>Unlawful activities.</li>
+        <li>Deliberate website disruption.</li>
+        <li>Unauthorized access attempts.</li>
+        <li>Attempts to compromise website security.</li>
+        <li>Repeated abusive communication.</li>
+        </ul>
+        <h3>9.3. Privacy Respect</h3>
+        <p>Users must respect the privacy of the creator, collaborators, contributors, and other visitors.</p>
+        <h3>9.4. Impersonation</h3>
+        <p>Visitors must not pretend to be PewJay Official, its creator, an authorized representative, or another individual.</p>
+        <h3>9.5. Enforcement</h3>
+        <p>PewJay Official may restrict participation in its activities, remove inappropriate submissions, or discontinue communication with individuals who violate these guidelines.</p>
+        <p>Any action taken will be subject to applicable law and the circumstances involved.</p>
+        <h2 id="user-submissions-and-contributions">10. USER SUBMISSIONS AND CONTRIBUTIONS</h2>
+        <h3>10.1. Voluntary Submissions</h3>
+        <p>Certain activities may allow visitors to submit content.</p>
+        <h2 class="terms-intro-heading">Examples include:</h2>
+        <ul>
+        <li>Artwork.</li>
+        <li>Sketches.</li>
+        <li>Photographs.</li>
+        <li>Videos.</li>
+        <li>Reviews.</li>
+        <li>Comments.</li>
+        <li>Creative ideas.</li>
+        <li>Event participation materials.</li>
+        <li>Collaboration proposals.</li>
+        <li>Feedback.</li>
+        </ul>
+        <h3>10.2. Ownership of Submissions</h3>
+        <p>You retain ownership of original materials that you create and submit, subject to third-party rights and applicable law.</p>
+        <p>Submitting content does not automatically transfer your copyright ownership to PewJay Official.</p>
+        <h3>10.3. Permission to Display</h3>
+        <p>When you voluntarily submit content for publication, you grant PewJay Official a limited, non-exclusive, royalty-free permission to review, display, reproduce, and publish that submission for the specific purpose communicated to you.</p>
+        <p>This permission is limited to the agreed activity and does not automatically authorize unrelated commercial exploitation.</p>
+        <h3>10.4. Attribution</h3>
+        <p>Where reasonably possible, PewJay Official may identify the contributor when displaying approved submissions.</p>
+        <h3>10.5. Submission Requirements</h3>
+        <h2 class="terms-intro-heading">Submitted materials must not:</h2>
+        <ul>
+        <li>Violate another person&#39;s copyright.</li>
+        <li>Contain unauthorized private information.</li>
+        <li>Impersonate another person.</li>
+        <li>Contain fraudulent information.</li>
+        <li>Include malicious files or links.</li>
+        <li>Violate applicable law.</li>
+        <li>Contain material prohibited by the relevant activity.</li>
+        </ul>
+        <h3>10.6. Review and Removal</h3>
+        <p>PewJay Official may decline, remove, or request changes to submitted materials when reasonably necessary.</p>
+        <h3>10.7. Confidential Information</h3>
+        <p>Do not submit confidential documents, passwords, financial credentials, identification documents, or sensitive personal information unless a legitimate process specifically requires them and appropriate safeguards have been established.</p>
+        <h3>10.8. No Automatic Compensation</h3>
+        <p>Submitting artwork, suggestions, or creative materials does not automatically establish an entitlement to payment, prizes, recognition, or other compensation.</p>
+        <p>Any compensation must be agreed separately.</p>
+        <h2 id="collaborations-and-creative-projects">11. COLLABORATIONS AND CREATIVE PROJECTS</h2>
+        <h3>11.1. Collaboration Opportunities</h3>
+        <p>PewJay Official may participate in independent creative collaborations.</p>
+        <p>These may involve artists, animators, editors, programmers, writers, and other creative individuals.</p>
+        <h3>11.2. Separate Agreements</h3>
+        <h2 class="terms-intro-heading">Specific collaboration arrangements should establish:</h2>
+        <ul>
+        <li>Project objectives.</li>
+        <li>Participant responsibilities.</li>
+        <li>Ownership of original contributions.</li>
+        <li>Attribution requirements.</li>
+        <li>Publication permissions.</li>
+        <li>Delivery expectations.</li>
+        <li>Compensation, if applicable.</li>
+        <li>Permission to use submitted materials.</li>
+        </ul>
+        <h3>11.3. Ownership</h3>
+        <p>Each participant generally retains ownership of their original contributions unless a separate written agreement provides otherwise.</p>
+        <h3>11.4. Project Cancellation</h3>
+        <p>Collaborations may be postponed, modified, or discontinued because of scheduling, technical limitations, creative differences, or other circumstances.</p>
+        <h3>11.5. Unauthorized Representation</h3>
+        <p>No participant may claim to represent PewJay Official officially without authorization.</p>
+        <h2 id="livestreaming-and-video-content">12. LIVESTREAMING AND VIDEO CONTENT</h2>
+        <h3>12.1. Livestream Activities</h3>
+        <h2 class="terms-intro-heading">PewJay Official may conduct livestreams involving:</h2>
+        <ul>
+        <li>Digital art creation.</li>
+        <li>Sketching.</li>
+        <li>Animation.</li>
+        <li>Gaming.</li>
+        <li>Movie-related discussions.</li>
+        <li>Community announcements.</li>
+        <li>Creative activities.</li>
+        <li>Other entertainment content.</li>
+        </ul>
+        <h3>12.2. Public Broadcasts</h3>
+        <p>Livestreams may be publicly accessible through third-party platforms.</p>
+        <p>Content shown during a public livestream may be visible to viewers and may be recorded or archived by the platform.</p>
+        <h3>12.3. Viewer Conduct</h3>
+        <p>Viewers should follow the relevant platform&#39;s community guidelines and respect other participants.</p>
+        <h3>12.4. Chat Moderation</h3>
+        <p>Inappropriate messages, spam, harassment, or disruptive behavior may be moderated using available platform tools.</p>
+        <h3>12.5. Recordings</h3>
+        <p>Livestream recordings may remain available after the original broadcast, depending on platform settings and creator decisions.</p>
+        <h3>12.6. Technical Limitations</h3>
+        <p>Livestreams may experience interruptions, delays, audio problems, video quality changes, or other technical difficulties.</p>
+        <h3>12.7. Third-Party Music and Media</h3>
+        <p>Music, movie clips, images, and other third-party materials remain subject to their respective copyright and licensing conditions.</p>
+        <h2 id="social-media-platforms">13. SOCIAL MEDIA PLATFORMS</h2>
+        <h3>13.1. Official Social Media Presence</h3>
+        <p>PewJay Official may maintain public profiles on several social media platforms.</p>
+        <h2 class="terms-intro-heading">These include:</h2>
+        <p class="terms-profile"><strong>YouTube</strong><a href="https://youtube.com/@PewJay_Art" target="_blank" rel="noopener noreferrer">https://youtube.com/@PewJay_Art<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+        <p class="terms-profile"><strong>Instagram</strong><a href="https://www.instagram.com/PewJay_Art" target="_blank" rel="noopener noreferrer">https://www.instagram.com/PewJay_Art<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+        <p class="terms-profile"><strong>Facebook</strong><a href="https://www.facebook.com/share/1BvWfZyaUS/" target="_blank" rel="noopener noreferrer">https://www.facebook.com/share/1BvWfZyaUS/<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+        <p class="terms-profile"><strong>X</strong><a href="https://www.x.com/PewJay_Art" target="_blank" rel="noopener noreferrer">https://www.x.com/PewJay_Art<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+        <p class="terms-profile"><strong>TikTok</strong><a href="https://www.tiktok.com/@pewjay_art" target="_blank" rel="noopener noreferrer">https://www.tiktok.com/@pewjay_art<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+        <p class="terms-profile"><strong>Tumblr</strong><a href="https://www.tumblr.com/pewjayart" target="_blank" rel="noopener noreferrer">https://www.tumblr.com/pewjayart<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+        <p class="terms-profile"><strong>Threads</strong><a href="https://www.threads.net/@pewjay_art" target="_blank" rel="noopener noreferrer">https://www.threads.net/@pewjay_art<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+        <p class="terms-profile"><strong>Bluesky</strong><a href="https://bsky.app/profile/pewjayart.bsky.social" target="_blank" rel="noopener noreferrer">https://bsky.app/profile/pewjayart.bsky.social<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+        <h3>13.2. External Platform Rules</h3>
+        <p>Each social media platform operates independently and maintains its own terms, privacy policies, community standards, and account requirements.</p>
+        <p>Visitors are responsible for complying with the applicable rules of those platforms.</p>
+        <h3>13.3. Platform Independence</h3>
+        <p>PewJay Official does not own or control the social media platforms listed above.</p>
+        <p>Their services, availability, moderation decisions, account restrictions, and technical operations are controlled by their respective providers.</p>
+        <h3>13.4. Account Changes</h3>
+        <p>Social media usernames, profile addresses, platform features, and account availability may change.</p>
+        <p>PewJay Official may update its website links when necessary.</p>
+        <h3>13.5. External Interactions</h3>
+        <p>Interactions conducted through third-party social media platforms may be governed by additional rules beyond this Agreement.</p>
+        <h3>13.6. No Platform Endorsement</h3>
+        <p>The appearance of a social media logo or external link does not mean that the corresponding platform officially endorses PewJay Official.</p>
+        <h2 id="website-availability-and-maintenance">14. WEBSITE AVAILABILITY AND MAINTENANCE</h2>
+        <h3>14.1. Availability</h3>
+        <p>PewJay Official attempts to maintain website accessibility and functionality.</p>
+        <p>However, uninterrupted availability cannot be guaranteed.</p>
+        <h3>14.2. Scheduled Maintenance</h3>
+        <p>The creator may temporarily suspend access to certain pages or website features for maintenance, redesign, updates, troubleshooting, or improvements.</p>
+        <h3>14.3. Unscheduled Maintenance</h3>
+        <p>Unexpected technical problems may require immediate maintenance.</p>
+        <h3>14.4. Website Changes</h3>
+        <h2 class="terms-intro-heading">The creator may:</h2>
+        <ul>
+        <li>Add new website pages.</li>
+        <li>Remove outdated sections.</li>
+        <li>Modify website navigation.</li>
+        <li>Update artwork galleries.</li>
+        <li>Change visual designs.</li>
+        <li>Improve accessibility.</li>
+        <li>Update website code.</li>
+        <li>Replace outdated resources.</li>
+        <li>Introduce new features.</li>
+        </ul>
+        <h3>14.5. Temporary Unavailability</h3>
+        <p>PewJay Official is not responsible for service interruptions caused by circumstances beyond reasonable control, subject to applicable law.</p>
+        <h3>14.6. Discontinued Features</h3>
+        <p>Certain website features may be permanently discontinued.</p>
+        <p>Where appropriate, the creator may publish an announcement regarding significant changes.</p>
+        <h2 id="website-security-and-acceptable-technology-use">15. WEBSITE SECURITY AND ACCEPTABLE TECHNOLOGY USE</h2>
+        <h3>15.1. Lawful Access</h3>
+        <p>Visitors must access the website through its publicly available interfaces and permitted functionality.</p>
+        <h3>15.2. Security Restrictions</h3>
+        <p>Visitors must not attempt to gain unauthorized access to website systems, hosting services, repositories, administrative functions, or protected resources.</p>
+        <h3>15.3. Automated Access</h3>
+        <p>Unauthorized scraping, excessive automated requests, or activities that interfere with website performance are prohibited.</p>
+        <h3>15.4. Malicious Activities</h3>
+        <p>Visitors must not introduce malware, harmful scripts, malicious files, or other materials intended to disrupt website operations.</p>
+        <h3>15.5. Source Code</h3>
+        <p>Publicly accessible website code may be viewed through ordinary browser functionality where available.</p>
+        <p>However, viewing source code does not automatically grant permission to reproduce, redistribute, or commercially exploit protected code.</p>
+        <h3>15.6. Responsible Use</h3>
+        <p>All interactions with the website must comply with applicable laws and these Terms.</p>
+        <h2 id="donations-and-voluntary-support">16. DONATIONS AND VOLUNTARY SUPPORT</h2>
+        <h3>16.1. Voluntary Contributions</h3>
+        <p>PewJay Official may provide donation or support options for individuals who voluntarily wish to support its creative activities.</p>
+        <h3>16.2. Purpose of Support</h3>
+        <h2 class="terms-intro-heading">Contributions may help support:</h2>
+        <ul>
+        <li>Digital art materials.</li>
+        <li>Creative equipment.</li>
+        <li>Website hosting.</li>
+        <li>Domain registration.</li>
+        <li>Software and production expenses.</li>
+        <li>Animation development.</li>
+        <li>Creative projects.</li>
+        <li>Other disclosed operational expenses.</li>
+        </ul>
+        <h3>16.3. No Obligation</h3>
+        <p>Donations are voluntary.</p>
+        <p>Visitors are not required to contribute money to access publicly available website content unless a particular service is separately identified as paid.</p>
+        <h3>16.4. No Automatic Benefits</h3>
+        <h2 class="terms-intro-heading">A donation does not automatically provide:</h2>
+        <ul>
+        <li>Ownership of artwork.</li>
+        <li>Exclusive access.</li>
+        <li>Guaranteed recognition.</li>
+        <li>Special account privileges.</li>
+        <li>Commercial rights.</li>
+        <li>Guaranteed project participation.</li>
+        <li>Guaranteed delivery of a product.</li>
+        </ul>
+        <p>Any specifically promised benefit must be described separately.</p>
+        <h3>16.5. Payment Services</h3>
+        <p>If donation options use third-party payment providers, their respective payment terms and policies will also apply.</p>
+        <h3>16.6. Payment Security</h3>
+        <p>Visitors should use legitimate payment channels and verify payment information before making a contribution.</p>
+        <h3>16.7. Refunds</h3>
+        <p>Refund requests will be evaluated according to the applicable payment provider&#39;s policies, the circumstances of the transaction, and applicable consumer protection laws.</p>
+        <p>Nothing in these Terms removes any refund or withdrawal rights that cannot legally be excluded.</p>
+        <h3>16.8. Financial Transparency</h3>
+        <p>PewJay Official may publish general information about the intended purposes of voluntary support.</p>
+        <h3>16.9. No Financial Investment</h3>
+        <p>Donations are not investments, loans, securities, or financial products.</p>
+        <p>They do not create an expectation of financial returns.</p>
+        <h2 id="commissions-and-paid-creative-services">17. COMMISSIONS AND PAID CREATIVE SERVICES</h2>
+        <h3>17.1. Separate Services</h3>
+        <p>If PewJay Official offers paid creative services, those services may have separate descriptions, pricing, conditions, and delivery arrangements.</p>
+        <h3>17.2. Agreement Before Payment</h3>
+        <p>Important details should be agreed upon before payment.</p>
+        <h2 class="terms-intro-heading">These may include:</h2>
+        <ul>
+        <li>Requested artwork.</li>
+        <li>Project specifications.</li>
+        <li>Delivery format.</li>
+        <li>Estimated completion period.</li>
+        <li>Pricing.</li>
+        <li>Revision arrangements.</li>
+        <li>Permitted usage.</li>
+        <li>Copyright ownership.</li>
+        <li>Cancellation conditions.</li>
+        </ul>
+        <h3>17.3. Payment Confirmation</h3>
+        <p>A payment should not be considered an accepted commission until the relevant agreement and payment conditions have been confirmed.</p>
+        <h3>17.4. Project Limitations</h3>
+        <p>Creative work may require additional time because of technical difficulties, workload, revisions, or other circumstances.</p>
+        <h3>17.5. Commercial Rights</h3>
+        <p>Purchasing a creative service does not automatically transfer copyright ownership.</p>
+        <p>Any commercial license or copyright transfer must be expressly agreed upon.</p>
+        <h3>17.6. Refund Conditions</h3>
+        <p>Refunds and cancellations will be handled according to the agreed service conditions and applicable law.</p>
+        <h2 id="third-party-websites-and-external-services">18. THIRD-PARTY WEBSITES AND EXTERNAL SERVICES</h2>
+        <h3>18.1. External Links</h3>
+        <p>The website may contain links to external websites, applications, services, and online resources.</p>
+        <h3>18.2. Independent Providers</h3>
+        <p>External services are operated by independent third parties.</p>
+        <h3>18.3. Separate Policies</h3>
+        <p>Visitors should review the terms and privacy policies of external providers before using their services.</p>
+        <h3>18.4. No Control</h3>
+        <p>PewJay Official does not control the availability, security, accuracy, or content of independent external websites.</p>
+        <h3>18.5. External Content</h3>
+        <p>Third-party information may change without notice.</p>
+        <h3>18.6. Responsibility</h3>
+        <p>To the extent permitted by law, PewJay Official is not responsible for independent third-party services or content outside its reasonable control.</p>
+        <h2 id="privacy-and-personal-information">19. PRIVACY AND PERSONAL INFORMATION</h2>
+        <h3>19.1. Respect for Privacy</h3>
+        <p>PewJay Official respects the privacy of website visitors and community members.</p>
+        <h3>19.2. Personal Information</h3>
+        <p>Personal information may be involved when visitors voluntarily contact the creator, submit materials, participate in activities, or use website features that collect information.</p>
+        <h3>19.3. Data Collection</h3>
+        <p>The actual collection and processing of personal information must be explained in a separate Privacy Policy.</p>
+        <h3>19.4. Third-Party Services</h3>
+        <p>External services may process information according to their own privacy policies.</p>
+        <h3>19.5. Sensitive Information</h3>
+        <p>Visitors should avoid submitting unnecessary sensitive personal information.</p>
+        <h3>19.6. Security</h3>
+        <p>Reasonable measures should be used to protect personal information handled by PewJay Official.</p>
+        <p>However, no online transmission or storage method can be guaranteed completely secure.</p>
+        <h3>19.7. Separate Privacy Policy</h3>
+        <p>These Terms should be read together with the PewJay Official Privacy Policy when one is published.</p>
+        <p>In case of a conflict between these Terms and the Privacy Policy concerning personal information handling, the applicable privacy requirements and the Privacy Policy shall govern that subject.</p>
+        <h2 id="cookies-and-website-technologies">20. COOKIES AND WEBSITE TECHNOLOGIES</h2>
+        <h3>20.1. Website Technologies</h3>
+        <p>The website may use ordinary technical technologies to support its functionality.</p>
+        <p>These may include browser storage, cookies, analytics tools, or similar technologies if implemented.</p>
+        <h3>20.2. Essential Functionality</h3>
+        <p>Certain technologies may be necessary to maintain basic website functionality.</p>
+        <h3>20.3. Analytics</h3>
+        <p>If analytics services are introduced, their purpose and applicable data practices should be disclosed in the Privacy Policy.</p>
+        <h3>20.4. External Embeds</h3>
+        <p>Embedded content from third-party platforms may operate according to the respective provider&#39;s policies.</p>
+        <h3>20.5. Visitor Controls</h3>
+        <p>Visitors may have browser settings that allow them to manage certain cookies or website storage features.</p>
+        <h2 id="disclaimers">21. DISCLAIMERS</h2>
+        <h3>21.1. General Website Disclaimer</h3>
+        <p>The PewJay Official website is provided for general creative, informational, entertainment, and community purposes.</p>
+        <h3>21.2. Accuracy</h3>
+        <p>Although reasonable efforts may be made to maintain accurate information, errors, outdated materials, and incomplete information may occasionally occur.</p>
+        <h3>21.3. No Guarantee</h3>
+        <h2 class="terms-intro-heading">PewJay Official does not guarantee that:</h2>
+        <ul>
+        <li>Every website feature will always function.</li>
+        <li>Every published item will remain available.</li>
+        <li>Every announcement will remain unchanged.</li>
+        <li>Every external link will remain active.</li>
+        <li>The website will always be accessible.</li>
+        <li>Every technical issue will be resolved immediately.</li>
+        </ul>
+        <h3>21.4. Opinions</h3>
+        <p>Opinions, reviews, fan theories, and personal interpretations published through PewJay Official belong to their respective authors.</p>
+        <p>They should not automatically be interpreted as official statements from third-party companies.</p>
+        <h3>21.5. Creative Entertainment</h3>
+        <p>Fan-created artwork, fictional stories, and creative interpretations are presented for independent artistic and entertainment purposes.</p>
+        <h3>21.6. Legal Rights</h3>
+        <p>Nothing in this Agreement excludes rights or protections that applicable law does not permit the creator to exclude.</p>
+        <h2 id="limitation-of-liability">22. LIMITATION OF LIABILITY</h2>
+        <h3>22.1. General Limitation</h3>
+        <p>To the maximum extent permitted by applicable law, PewJay Official shall not be responsible for losses resulting from circumstances outside its reasonable control.</p>
+        <h3>22.2. Technical Issues</h3>
+        <p>The website may experience technical failures, temporary interruptions, hosting problems, compatibility issues, or other operational difficulties.</p>
+        <h3>22.3. External Services</h3>
+        <p>PewJay Official is not responsible for independent actions, decisions, or failures of third-party platforms.</p>
+        <h3>22.4. User Conduct</h3>
+        <p>Visitors are responsible for their own actions and submissions.</p>
+        <h3>22.5. Non-Excludable Liability</h3>
+        <p>Nothing in these Terms excludes or limits liability where such exclusion or limitation is prohibited by applicable law.</p>
+        <h2 id="suspension-and-termination">23. SUSPENSION AND TERMINATION</h2>
+        <h3>23.1. Website Restrictions</h3>
+        <p>PewJay Official may restrict access to certain website features when reasonably necessary.</p>
+        <h3>23.2. Violations</h3>
+        <p>A visitor who violates these Terms may have participation in relevant activities restricted.</p>
+        <h3>23.3. Content Removal</h3>
+        <p>Inappropriate, unlawful, infringing, or unauthorized submissions may be removed when appropriate.</p>
+        <h3>23.4. Website Discontinuation</h3>
+        <p>The creator may discontinue certain features or the entire website.</p>
+        <h3>23.5. Voluntary Discontinuation</h3>
+        <p>Visitors may stop using the website whenever they choose.</p>
+        <h3>23.6. Continuing Provisions</h3>
+        <p>Sections concerning intellectual property, copyright, disclaimers, liability, and other provisions that reasonably need to survive termination shall continue to apply to the extent permitted by law.</p>
+        <h2 id="copyright-complaints-and-intellectual-property-reports">24. COPYRIGHT COMPLAINTS AND INTELLECTUAL PROPERTY REPORTS</h2>
+        <h3>24.1. Respect for Rights Holders</h3>
+        <p>PewJay Official respects original creators, artists, copyright owners, and intellectual property holders.</p>
+        <h3>24.2. Reporting Concerns</h3>
+        <p>If you believe that content published on the website infringes your intellectual property rights, you may contact PewJay Official through its designated communication channel.</p>
+        <h3>24.3. Information to Include</h3>
+        <h2 class="terms-intro-heading">A report should include:</h2>
+        <ul>
+        <li>Identification of the protected work.</li>
+        <li>Identification of the disputed material.</li>
+        <li>The website page or location where it appears.</li>
+        <li>An explanation of the concern.</li>
+        <li>Contact information for the reporting party.</li>
+        <li>Information establishing the reporting party&#39;s authority to act.</li>
+        </ul>
+        <h3>24.4. Review Process</h3>
+        <p>The creator may review legitimate reports and request additional information where necessary.</p>
+        <h3>24.5. Appropriate Action</h3>
+        <p>Depending on the circumstances, disputed material may be temporarily restricted, removed, corrected, or otherwise addressed.</p>
+        <h3>24.6. Good-Faith Reporting</h3>
+        <p>Reports should be accurate and submitted in good faith.</p>
+        <p>False or knowingly misleading complaints should not be submitted.</p>
+        <h2 id="changes-to-these-terms">25. CHANGES TO THESE TERMS</h2>
+        <h3>25.1. Right to Update</h3>
+        <p>PewJay Official may revise these Terms when necessary.</p>
+        <h3>25.2. Reasons for Changes</h3>
+        <h2 class="terms-intro-heading">Changes may occur because of:</h2>
+        <ul>
+        <li>Website improvements.</li>
+        <li>New creative activities.</li>
+        <li>Additional services.</li>
+        <li>Updated operational procedures.</li>
+        <li>Legal requirements.</li>
+        <li>Privacy changes.</li>
+        <li>Security improvements.</li>
+        <li>New technologies.</li>
+        <li>Changes in website functionality.</li>
+        </ul>
+        <h3>25.3. Effective Date</h3>
+        <p>Updated Terms should display a revised effective date or last-updated date.</p>
+        <h3>25.4. Material Changes</h3>
+        <p>Significant changes may be announced through the website or associated communication channels where appropriate.</p>
+        <h3>25.5. Continued Use</h3>
+        <p>Continued use following the effective date of revised Terms may constitute acceptance where legally permitted.</p>
+        <h2 id="governing-law-and-dispute-resolution">26. GOVERNING LAW AND DISPUTE RESOLUTION</h2>
+        <h3>26.1. Applicable Law</h3>
+        <p>These Terms shall be interpreted in accordance with applicable laws and regulations of the Philippines, subject to mandatory consumer protection requirements and other applicable legal protections.</p>
+        <h3>26.2. Good-Faith Resolution</h3>
+        <p>Before pursuing formal legal proceedings, the parties are encouraged to communicate in good faith to resolve disagreements.</p>
+        <h3>26.3. Disputes</h3>
+        <p>Disputes relating to website access, published materials, collaborations, or other activities may be addressed through appropriate communication channels.</p>
+        <h3>26.4. Legal Proceedings</h3>
+        <p>Where a dispute cannot be resolved informally, the appropriate legal procedures and competent authorities shall apply.</p>
+        <h3>26.5. Consumer Protection</h3>
+        <p>Nothing in these Terms removes consumer rights or legal protections provided by applicable Philippine law.</p>
+        <h2 id="general-provisions">27. GENERAL PROVISIONS</h2>
+        <h3>27.1. Entire Agreement</h3>
+        <p>These Terms establish the general agreement governing the use of the PewJay Official website.</p>
+        <h3>27.2. Severability</h3>
+        <p>If any provision is determined to be invalid or unenforceable, the remaining provisions shall continue to apply to the extent permitted by law.</p>
+        <h3>27.3. No Waiver</h3>
+        <p>Failure to enforce a particular provision does not automatically constitute a permanent waiver of that provision.</p>
+        <h3>27.4. Assignment</h3>
+        <p>Visitors may not transfer rights or obligations under these Terms without appropriate authorization where required.</p>
+        <h3>27.5. Interpretation</h3>
+        <p>Section headings are provided for convenience and do not independently change the meaning of these Terms.</p>
+        <h3>27.6. Independent Ownership</h3>
+        <p>These Terms do not create an employment relationship, partnership, joint venture, or agency relationship between PewJay Official and its visitors.</p>
+        <h3>27.7. No Third-Party Beneficiary</h3>
+        <p>Unless expressly stated otherwise or required by law, these Terms do not create contractual rights for unrelated third parties.</p>
+        <h3>27.8. Language</h3>
+        <p>These Terms are originally written in English.</p>
+        <p>Translations may be provided for convenience. Where a translation differs from the original, the English version should be used for interpretation to the extent legally permitted.</p>
+        <h2 id="contact-and-communication">28. CONTACT AND COMMUNICATION</h2>
+        <p>For questions, concerns, suggestions, copyright reports, collaboration inquiries, or other matters concerning these Terms, visitors may contact PewJay Official through its publicly available communication channels.</p>
+        <h2 class="terms-intro-heading">Official Website:</h2>
+        <p class="terms-profile"><strong>YouTube</strong><a href="https://youtube.com/@PewJay_Art" target="_blank" rel="noopener noreferrer">https://youtube.com/@PewJay_Art<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+        <p class="terms-profile"><strong>Instagram</strong><a href="https://www.instagram.com/PewJay_Art" target="_blank" rel="noopener noreferrer">https://www.instagram.com/PewJay_Art<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+        <p class="terms-profile"><strong>Facebook</strong><a href="https://www.facebook.com/share/1BvWfZyaUS/" target="_blank" rel="noopener noreferrer">https://www.facebook.com/share/1BvWfZyaUS/<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+        <p class="terms-profile"><strong>X</strong><a href="https://www.x.com/PewJay_Art" target="_blank" rel="noopener noreferrer">https://www.x.com/PewJay_Art<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+        <p class="terms-profile"><strong>TikTok</strong><a href="https://www.tiktok.com/@pewjay_art" target="_blank" rel="noopener noreferrer">https://www.tiktok.com/@pewjay_art<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+        <p class="terms-profile"><strong>Tumblr</strong><a href="https://www.tumblr.com/pewjayart" target="_blank" rel="noopener noreferrer">https://www.tumblr.com/pewjayart<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+        <p class="terms-profile"><strong>Threads</strong><a href="https://www.threads.net/@pewjay_art" target="_blank" rel="noopener noreferrer">https://www.threads.net/@pewjay_art<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+        <p class="terms-profile"><strong>Bluesky</strong><a href="https://bsky.app/profile/pewjayart.bsky.social" target="_blank" rel="noopener noreferrer">https://bsky.app/profile/pewjayart.bsky.social<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+        <p>For matters requiring private communication, visitors should use an appropriate contact method rather than publishing confidential information in public comments.</p>
+        <h2 id="final-acknowledgment">29. FINAL ACKNOWLEDGMENT</h2>
+        <p>By accessing, browsing, or using the PewJay Official website, you acknowledge that these Terms establish the general rules governing your use of the website and its associated creative activities.</p>
+        <p>You agree to respect the original creative work of PewJay Official, the intellectual property of third-party rights holders, the privacy of other individuals, and the community guidelines established by the creator.</p>
+        <p>You also acknowledge that PewJay Official is an independent creative platform that may evolve, introduce new projects, update its website, and modify its activities over time.</p>
+        <p>The creator reserves the ability to maintain, improve, reorganize, and develop the website while respecting applicable laws and the rights of visitors and contributors.</p>
+        <p>Thank you for visiting PewJay Official and supporting independent creativity, digital art, sketching, animation, programming, and creative entertainment.</p>
+        <h2 class="terms-intro-heading">FILIPINO ARTIST AND ANIMATOR</h2>
+        <p>Digital Art | Sketching | Animation | Livestreaming | World Tour</p>
+        <p>Welcome to PewJay Officially!</p>
+        <p>&#169; 2026 PewJay Official. All Rights Reserved.</p>
+      </article>
+    </section>
+  </main>
+  <div data-site-footer></div>
+  <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+</body>
+</html>
