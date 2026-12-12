@@ -89,7 +89,9 @@
       label: "BOOK TICKETS NOW",
       logo: "assets/new-event-navigation-top/fandago-logo.png",
       href: "https://www.fandango.com/the-angry-birds-movie-3-2026-242404/movie-overview"
-    }
+    },
+    countdownRelease: "2026-12-23T16:00:00+08:00",
+    countdownOver: "NOW SHOWING"
   };
 
   const navigationPromoPrivateMode = navigationPromo.mode;
@@ -112,58 +114,92 @@
 
   const navigationPromoMarkup = `
     <div class="site-header__promo" role="group" aria-label="Movie tickets">
-      <div class="site-header__promo-film">
+      <a class="site-header__promo-ticket" href="${navigationPromo.ticket.href}" target="_blank" rel="noopener noreferrer" aria-label="${navigationPromo.ticket.label} for ${navigationPromo.ticket.title}"><img class="site-header__promo-ticket-logo" src="${navigationPromo.ticket.logo}" alt=""><span>${navigationPromo.ticket.label}</span></a>
+      <div class="site-header__promo-feature">
         <img src="${navigationPromo.film.image}" alt="${navigationPromo.film.imageAlt}">
+        <span class="site-header__promo-copy"><small>${navigationPromo.ticket.status}</small><strong>${navigationPromo.ticket.title}</strong></span>
       </div>
-      <span class="site-header__promo-copy"><small>${navigationPromo.ticket.status}</small><strong>${navigationPromo.ticket.title}</strong></span>
-      <a class="site-header__promo-ticket" href="${navigationPromo.ticket.href}" target="_blank" rel="noopener noreferrer" aria-label="${navigationPromo.ticket.label} for ${navigationPromo.ticket.title} at ${navigationPromo.ticket.status}"><img class="site-header__promo-ticket-logo" src="${navigationPromo.ticket.logo}" alt=""><span>${navigationPromo.ticket.label}</span></a>
+      <div class="site-header__promo-countdown" data-navigation-promo-countdown data-release="${navigationPromo.countdownRelease}" aria-label="Countdown to ${navigationPromo.ticket.title}">
+        <span class="site-header__promo-days"><strong data-promo-days>--</strong><small>DAYS TO GO</small></span>
+        <span class="site-header__promo-clock" data-promo-clock aria-live="off"><span><strong data-promo-hours>--</strong><small>HRS</small></span><b>:</b><span><strong data-promo-minutes>--</strong><small>MIN</small></span><b>:</b><span><strong data-promo-seconds>--</strong><small>SEC</small></span></span>
+        <strong class="site-header__promo-now" data-promo-now hidden>${navigationPromo.countdownOver}</strong>
+      </div>
     </div>`;
 
   const topNavigationPromoMarkup = navigationPromoPrivateMode ? "" : navigationPromoMarkup;
 
   const navigationPromoStyles = `
-    :root { --site-promo-height: ${navigationPromoPrivateMode ? "0px" : "54px"}; --site-nav-height: 86px; --site-header-height: calc(var(--site-promo-height) + var(--site-nav-height)); }
+    :root { --site-promo-height: ${navigationPromoPrivateMode ? "0px" : "64px"}; --site-nav-height: 86px; --site-header-height: calc(var(--site-promo-height) + var(--site-nav-height)); }
     .site-header { display: flex; height: var(--site-header-height); flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: 0; }
-    .site-header__promo { display: ${navigationPromoPrivateMode ? "none" : "flex"}; width: 100%; height: var(--site-promo-height); min-height: 0; flex: 0 0 auto; align-items: center; justify-content: center; gap: clamp(38px, 7vw, 100px); padding: 4px var(--page-gutter); border: 0; border-bottom: 1px solid rgba(48, 30, 56, .2); border-radius: 0; color: #24172d; background: linear-gradient(90deg, #f4a900, #ffd126 50%, #f4a900); }
-    .site-header__promo-film { display: flex; min-width: 0; align-items: center; justify-content: flex-start; }
-    .site-header__promo-film img { width: min(100%, 190px); max-height: 42px; object-fit: contain; }
-    .site-header__promo-copy { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 1px; line-height: 1.2; text-align: center; }
-    .site-header__promo-copy small { color: #57375f; font-size: 8px; font-weight: 700; letter-spacing: .17em; }
-    .site-header__promo-copy strong { overflow: hidden; color: #24172d; font-size: 13px; font-weight: 800; letter-spacing: .09em; text-overflow: ellipsis; white-space: nowrap; }
-    .site-header__promo-ticket { display: inline-flex; min-height: 34px; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; border: 1px solid rgba(48, 30, 56, .42); border-radius: 999px; color: #24172d; background: rgba(255, 255, 255, .3); font-size: 9px; font-weight: 800; letter-spacing: .1em; white-space: nowrap; transition: transform .2s ease, background .2s ease; }
+    .site-header__promo { display: ${navigationPromoPrivateMode ? "none" : "grid"}; width: 100%; height: var(--site-promo-height); min-height: 0; flex: 0 0 auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 16px; padding: 5px var(--page-gutter); border: 0; border-bottom: 1px solid rgba(48, 30, 56, .2); border-radius: 0; color: #24172d; background: linear-gradient(90deg, #f4a900, #ffd126 50%, #f4a900); }
+    .site-header__promo-feature { display: flex; min-width: 0; align-items: center; justify-content: center; gap: 12px; }
+    .site-header__promo-feature > img { width: min(34%, 130px); max-height: 46px; object-fit: contain; }
+    .site-header__promo-copy { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.2; text-align: left; }
+    .site-header__promo-copy small { color: #57375f; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
+    .site-header__promo-copy strong { overflow: hidden; color: #24172d; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-overflow: ellipsis; white-space: nowrap; }
+    .site-header__promo-ticket { display: inline-flex; width: max-content; max-width: 100%; min-height: 30px; justify-self: start; align-items: center; justify-content: center; gap: 5px; padding: 0 9px; border: 1px solid rgba(48, 30, 56, .42); border-radius: 999px; color: #24172d; background: rgba(255, 255, 255, .3); font-size: 8px; font-weight: 800; letter-spacing: .06em; white-space: nowrap; transition: transform .2s ease, background .2s ease; }
     .site-header__promo-ticket:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .62); }
-    .site-header__promo-ticket-logo { width: 76px; height: 18px; object-fit: contain; }
+    .site-header__promo-ticket-logo { width: 54px; height: 16px; object-fit: contain; }
+    .site-header__promo-countdown { display: flex; min-width: 0; align-items: center; justify-content: flex-end; gap: 12px; line-height: 1; }
+    .site-header__promo-days { display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; gap: 3px; }
+    .site-header__promo-days strong { width: 3ch; font-size: 20px; font-variant-numeric: tabular-nums; font-weight: 900; text-align: center; }
+    .site-header__promo-days small, .site-header__promo-clock small { font-size: 6px; font-weight: 800; letter-spacing: .1em; }
+    .site-header__promo-clock { display: flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+    .site-header__promo-clock > span { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .site-header__promo-clock strong { width: 2ch; font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 900; text-align: center; }
+    .site-header__promo-clock b { padding-bottom: 8px; font-size: 12px; }
+    .site-header__promo-now { color: #24172d; font-size: 14px; font-weight: 900; letter-spacing: .12em; white-space: nowrap; }
+    .site-header__promo [hidden] { display: none; }
     .site-header__row { display: flex; width: 100%; height: var(--site-nav-height); flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--page-gutter); }
     .nav-overlay { padding-top: calc(var(--site-header-height) + 16px); }
     .subpage-main { padding-top: var(--site-header-height); }
     .story-panel { padding-top: calc(112px + var(--site-promo-height)); }
     @media (max-width: 760px) {
-      :root { --site-promo-height: ${navigationPromoPrivateMode ? "0px" : "46px"}; --site-nav-height: 75px; }
+      :root { --site-promo-height: ${navigationPromoPrivateMode ? "0px" : "58px"}; --site-nav-height: 75px; }
       .site-header__row { gap: 11px; }
-      .site-header__promo { gap: clamp(16px, 4vw, 32px); }
-      .site-header__promo-film img { width: min(100%, 82px); max-height: 30px; }
+      .site-header__promo { gap: 8px; }
+      .site-header__promo-feature { gap: 6px; }
+      .site-header__promo-feature > img { width: 28%; max-height: 36px; }
       .site-header__promo-copy small { font-size: 6px; }
       .site-header__promo-copy strong { font-size: 9px; }
       .site-header__promo-ticket { min-height: 30px; gap: 5px; padding: 0 9px; font-size: 8px; }
+      .site-header__promo-ticket-logo { width: 52px; }
+      .site-header__promo-countdown { gap: 7px; }
+      .site-header__promo-days strong { font-size: 16px; }
+      .site-header__promo-clock { gap: 3px; }
+      .site-header__promo-clock strong { font-size: 11px; }
+      .site-header__promo-clock small, .site-header__promo-days small { font-size: 5px; }
+      .site-header__promo-now { font-size: 11px; }
       .story-panel { padding-top: calc(103px + var(--site-promo-height)); }
     }
     @media (max-width: 480px) {
-      .site-header__promo { gap: 10px; }
-      .site-header__promo-film img { width: min(100%, 58px); max-height: 25px; }
-      .site-header__promo-copy small { font-size: 5px; letter-spacing: .1em; }
-      .site-header__promo-copy strong { font-size: 8px; letter-spacing: .04em; }
-      .site-header__promo-ticket { min-height: 27px; gap: 4px; padding: 0 7px; font-size: 7px; letter-spacing: .04em; }
-      .site-header__promo-ticket-logo { width: 43px; height: 14px; }
+      .site-header__promo { grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 5px; padding-right: 10px; padding-left: 10px; }
+      .site-header__promo-feature { gap: 4px; }
+      .site-header__promo-feature > img { width: 26%; max-height: 28px; }
+      .site-header__promo-copy small { font-size: 5px; letter-spacing: .06em; }
+      .site-header__promo-copy strong { font-size: 7px; letter-spacing: .01em; }
+      .site-header__promo-ticket { min-height: 27px; gap: 4px; padding: 0 6px; font-size: 6px; letter-spacing: .02em; }
+      .site-header__promo-ticket-logo { width: 34px; height: 14px; }
+      .site-header__promo-countdown { gap: 5px; }
+      .site-header__promo-days strong { font-size: 13px; }
+      .site-header__promo-clock { gap: 2px; }
+      .site-header__promo-clock strong { font-size: 9px; }
+      .site-header__promo-clock small, .site-header__promo-days small { font-size: 4px; }
+      .site-header__promo-clock b { font-size: 9px; }
+      .site-header__promo-now { font-size: 9px; letter-spacing: .05em; }
     }
     @media (max-width: 360px) {
       :root { --page-gutter: 14px; }
       .site-header__row { gap: 7px; }
-      .site-header__promo { gap: 7px; }
-      .site-header__promo-film img { width: 36px; }
-      .site-header__promo-copy small { font-size: 4px; }
-      .site-header__promo-copy strong { font-size: 7px; }
-      .site-header__promo-ticket { gap: 3px; padding: 0 5px; font-size: 6px; }
-      .site-header__promo-ticket-logo { width: 34px; height: 12px; }
+      .site-header__promo { grid-template-columns: minmax(0, .85fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 3px; }
+      .site-header__promo-copy strong { font-size: 6px; }
+      .site-header__promo-ticket { gap: 2px; padding: 0 4px; font-size: 5px; }
+      .site-header__promo-ticket-logo { width: 27px; height: 12px; }
+      .site-header__promo-countdown { gap: 3px; }
+      .site-header__promo-days strong { font-size: 11px; }
+      .site-header__promo-clock strong { font-size: 8px; }
+      .site-header__promo-clock small, .site-header__promo-days small { font-size: 3px; }
+      .site-header__promo-now { font-size: 8px; }
     }
   `;
 
@@ -1079,6 +1115,39 @@
       iconNode.classList.toggle("is-night", isNight);
       iconNode.innerHTML = `<i class="fa-solid ${isNight ? "fa-moon" : "fa-sun"}" aria-hidden="true"></i>`;
     };
+    tick();
+    window.setInterval(tick, 1000);
+  }
+
+  function setupNavigationPromoCountdown() {
+    const countdown = document.querySelector("[data-navigation-promo-countdown]");
+    if (!countdown) return;
+    const target = new Date(countdown.dataset.release).getTime();
+    const daysNode = countdown.querySelector("[data-promo-days]");
+    const hoursNode = countdown.querySelector("[data-promo-hours]");
+    const minutesNode = countdown.querySelector("[data-promo-minutes]");
+    const secondsNode = countdown.querySelector("[data-promo-seconds]");
+    const clockNode = countdown.querySelector("[data-promo-clock]");
+    const daysGroup = countdown.querySelector(".site-header__promo-days");
+    const nowNode = countdown.querySelector("[data-promo-now]");
+    if (!Number.isFinite(target) || !daysNode || !hoursNode || !minutesNode || !secondsNode || !clockNode || !daysGroup || !nowNode) return;
+    const formatValue = (value) => String(value).padStart(2, "0");
+
+    const tick = () => {
+      const remaining = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      const isCountingDown = remaining > 0;
+      countdown.setAttribute("aria-label", isCountingDown
+        ? `${Math.floor(remaining / 86400)} days to go until ${navigationPromo.ticket.title} is now showing`
+        : `${navigationPromo.ticket.title}: ${navigationPromo.countdownOver}`);
+      daysNode.textContent = String(Math.floor(remaining / 86400));
+      hoursNode.textContent = formatValue(Math.floor((remaining % 86400) / 3600));
+      minutesNode.textContent = formatValue(Math.floor((remaining % 3600) / 60));
+      secondsNode.textContent = formatValue(remaining % 60);
+      clockNode.hidden = !isCountingDown;
+      daysGroup.hidden = !isCountingDown;
+      nowNode.hidden = isCountingDown;
+    };
+
     tick();
     window.setInterval(tick, 1000);
   }
@@ -2292,6 +2361,8 @@
     }
     setupImageProtection();
     mountSharedRegions();
+    setupImageLoaders();
+    setupNavigationPromoCountdown();
     setupLocalClock();
     setupNavigation();
     setupPageTransition();
@@ -2324,6 +2395,79 @@
     document.addEventListener("dragstart", (event) => {
       if (isImageTarget(event.target)) event.preventDefault();
     }, true);
+  }
+
+  function setupImageLoaders() {
+    const loaderLogos = {
+      trolls: "assets/trolls-logo-load.png",
+      elemental: "assets/elemental-logo-load.png",
+      angryBirds: "assets/angry-birds-logo-load.png",
+      default: "assets/logo-name.png"
+    };
+    const isDecorativeImage = (source) => /(?:logo|favicon|icon)(?:[-_.\/]|$)/i.test(source);
+    const getLoaderLogo = (image, source) => {
+      const details = `${source} ${image.alt || ""} ${typeof image.className === "string" ? image.className : ""}`.toLowerCase();
+      if (/trolls|broppy/.test(details)) return loaderLogos.trolls;
+      if (/elemental|ember|wade/.test(details)) return loaderLogos.elemental;
+      if (/angry[-_\s]?birds|angrybirds|\babm(?:\d|\W|$)/.test(details)) return loaderLogos.angryBirds;
+      return loaderLogos.default;
+    };
+    const clearLoadingState = (image) => {
+      image.classList.remove("site-image-loader", "site-image-loader--loading", "site-image-loader--failed");
+      image.style.removeProperty("--site-image-loader-logo");
+    };
+    const prepareImage = (image) => {
+      if (!(image instanceof HTMLImageElement)) return;
+      const source = image.getAttribute("src") || image.getAttribute("srcset") || "";
+      if (!source.trim() || image.hasAttribute("data-skip-image-loader")) {
+        clearLoadingState(image);
+        return;
+      }
+      if (isDecorativeImage(source)) {
+        clearLoadingState(image);
+        return;
+      }
+
+      const logoPath = getLoaderLogo(image, source);
+      image.style.setProperty("--site-image-loader-logo", `url("${new URL(logoPath, document.baseURI).href}")`);
+      image.classList.add("site-image-loader");
+      if (image.complete) {
+        image.classList.remove("site-image-loader--loading");
+        image.classList.toggle("site-image-loader--failed", image.naturalWidth === 0);
+        if (image.naturalWidth > 0) clearLoadingState(image);
+      } else {
+        image.classList.remove("site-image-loader--failed");
+        image.classList.add("site-image-loader--loading");
+      }
+    };
+    const finishImage = (image, failed = false) => {
+      if (!(image instanceof HTMLImageElement) || !image.classList.contains("site-image-loader")) return;
+      image.classList.remove("site-image-loader--loading");
+      if (failed) image.classList.add("site-image-loader--failed");
+      else clearLoadingState(image);
+    };
+    const scanNode = (node) => {
+      if (!(node instanceof Element)) return;
+      if (node.matches("img")) prepareImage(node);
+      node.querySelectorAll("img").forEach(prepareImage);
+    };
+
+    document.addEventListener("load", (event) => finishImage(event.target), true);
+    document.addEventListener("error", (event) => finishImage(event.target, true), true);
+    document.querySelectorAll("img").forEach(prepareImage);
+
+    const observer = new MutationObserver((records) => {
+      records.forEach((record) => {
+        if (record.type === "attributes") prepareImage(record.target);
+        else record.addedNodes.forEach(scanNode);
+      });
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["src", "srcset"],
+      childList: true,
+      subtree: true
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup, { once: true });
