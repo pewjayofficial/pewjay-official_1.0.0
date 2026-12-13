@@ -90,7 +90,7 @@
       logo: "assets/new-event-navigation-top/fandago-logo.png",
       href: "https://www.fandango.com/the-angry-birds-movie-3-2026-242404/movie-overview"
     },
-    countdownRelease: "2026-12-13T16:00:00+08:00",
+    countdownRelease: "2026-12-23T16:00:00+08:00",
     countdownOver: "NOW SHOWING"
   };
 
