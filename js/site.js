@@ -90,7 +90,7 @@
       logo: "assets/new-event-navigation-top/fandago-logo.png",
       href: "https://www.fandango.com/the-angry-birds-movie-3-2026-242404/movie-overview"
     },
-    countdownRelease: "2026-12-23T16:00:00+08:00",
+    countdownRelease: "2026-12-13T16:00:00+08:00",
     countdownOver: "NOW SHOWING"
   };
 
@@ -120,7 +120,7 @@
         <span class="site-header__promo-copy"><small>${navigationPromo.ticket.status}</small><strong>${navigationPromo.ticket.title}</strong></span>
       </div>
       <div class="site-header__promo-countdown" data-navigation-promo-countdown data-release="${navigationPromo.countdownRelease}" aria-label="Countdown to ${navigationPromo.ticket.title}">
-        <span class="site-header__promo-days"><strong data-promo-days>--</strong><small>DAYS TO GO</small></span>
+        <span class="site-header__promo-days"><strong data-promo-days>--</strong><small data-promo-days-label>DAYS TO GO</small></span>
         <span class="site-header__promo-clock" data-promo-clock aria-live="off"><span><strong data-promo-hours>--</strong><small>HRS</small></span><b>:</b><span><strong data-promo-minutes>--</strong><small>MIN</small></span><b>:</b><span><strong data-promo-seconds>--</strong><small>SEC</small></span></span>
         <strong class="site-header__promo-now" data-promo-now hidden>${navigationPromo.countdownOver}</strong>
       </div>
@@ -144,6 +144,7 @@
     .site-header__promo-days { display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; gap: 3px; }
     .site-header__promo-days strong { width: 3ch; font-size: 20px; font-variant-numeric: tabular-nums; font-weight: 900; text-align: center; }
     .site-header__promo-days small, .site-header__promo-clock small { font-size: 6px; font-weight: 800; letter-spacing: .1em; }
+    .site-header__promo-countdown.is-one-day-left .site-header__promo-days small { font-size: 10px; }
     .site-header__promo-clock { display: flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
     .site-header__promo-clock > span { display: flex; flex-direction: column; align-items: center; gap: 3px; }
     .site-header__promo-clock strong { width: 2ch; font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 900; text-align: center; }
@@ -169,6 +170,7 @@
       .site-header__promo-clock { gap: 3px; }
       .site-header__promo-clock strong { font-size: 11px; }
       .site-header__promo-clock small, .site-header__promo-days small { font-size: 5px; }
+      .site-header__promo-countdown.is-one-day-left .site-header__promo-days small { font-size: 8px; }
       .site-header__promo-now { font-size: 11px; }
       .story-panel { padding-top: calc(103px + var(--site-promo-height)); }
     }
@@ -185,6 +187,7 @@
       .site-header__promo-clock { gap: 2px; }
       .site-header__promo-clock strong { font-size: 9px; }
       .site-header__promo-clock small, .site-header__promo-days small { font-size: 4px; }
+      .site-header__promo-countdown.is-one-day-left .site-header__promo-days small { font-size: 6px; }
       .site-header__promo-clock b { font-size: 9px; }
       .site-header__promo-now { font-size: 9px; letter-spacing: .05em; }
     }
@@ -199,6 +202,7 @@
       .site-header__promo-days strong { font-size: 11px; }
       .site-header__promo-clock strong { font-size: 8px; }
       .site-header__promo-clock small, .site-header__promo-days small { font-size: 3px; }
+      .site-header__promo-countdown.is-one-day-left .site-header__promo-days small { font-size: 5px; }
       .site-header__promo-now { font-size: 8px; }
     }
   `;
@@ -1124,22 +1128,28 @@
     if (!countdown) return;
     const target = new Date(countdown.dataset.release).getTime();
     const daysNode = countdown.querySelector("[data-promo-days]");
+    const daysLabelNode = countdown.querySelector("[data-promo-days-label]");
     const hoursNode = countdown.querySelector("[data-promo-hours]");
     const minutesNode = countdown.querySelector("[data-promo-minutes]");
     const secondsNode = countdown.querySelector("[data-promo-seconds]");
     const clockNode = countdown.querySelector("[data-promo-clock]");
     const daysGroup = countdown.querySelector(".site-header__promo-days");
     const nowNode = countdown.querySelector("[data-promo-now]");
-    if (!Number.isFinite(target) || !daysNode || !hoursNode || !minutesNode || !secondsNode || !clockNode || !daysGroup || !nowNode) return;
+    if (!Number.isFinite(target) || !daysNode || !daysLabelNode || !hoursNode || !minutesNode || !secondsNode || !clockNode || !daysGroup || !nowNode) return;
     const formatValue = (value) => String(value).padStart(2, "0");
 
     const tick = () => {
-      const remaining = Math.max(0, Math.floor((target - Date.now()) / 1000));
-      const isCountingDown = remaining > 0;
+      const millisecondsLeft = target - Date.now();
+      const isCountingDown = millisecondsLeft > 0;
+      const remaining = isCountingDown ? Math.ceil(millisecondsLeft / 1000) : 0;
+      const daysLeft = Math.ceil(remaining / 86400);
       countdown.setAttribute("aria-label", isCountingDown
-        ? `${Math.floor(remaining / 86400)} days to go until ${navigationPromo.ticket.title} is now showing`
+        ? `${daysLeft === 1 ? "Tomorrow" : `${daysLeft} days to go`} until ${navigationPromo.ticket.title} is now showing`
         : `${navigationPromo.ticket.title}: ${navigationPromo.countdownOver}`);
-      daysNode.textContent = String(Math.floor(remaining / 86400));
+      daysNode.textContent = String(daysLeft);
+      daysNode.hidden = false;
+      daysLabelNode.textContent = daysLeft === 1 ? "DAY LEFT" : "DAYS TO GO";
+      countdown.classList.toggle("is-one-day-left", isCountingDown && daysLeft === 1);
       hoursNode.textContent = formatValue(Math.floor((remaining % 86400) / 3600));
       minutesNode.textContent = formatValue(Math.floor((remaining % 3600) / 60));
       secondsNode.textContent = formatValue(remaining % 60);
