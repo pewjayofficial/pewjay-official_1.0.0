@@ -85,8 +85,8 @@
     },
     ticket: {
       title: "THE ANGRY BIRDS MOVIE 3",
-      status: "BUY YOUR TICKETS NOW",
-      label: "BOOK TICKETS NOW",
+      status: "GET YOUR TICKETS NOW",
+      label: "BUY YOUR TICKETS NOW",
       logo: "assets/new-event-navigation-top/fandago-logo.png",
       href: "https://www.fandango.com/the-angry-birds-movie-3-2026-242404/movie-overview"
     },
