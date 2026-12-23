@@ -87,8 +87,18 @@
       title: "THE ANGRY BIRDS MOVIE 3",
       status: "GET YOUR TICKETS NOW",
       label: "BUY YOUR TICKETS NOW",
-      logo: "assets/new-event-navigation-top/fandago-logo.png",
-      href: "https://www.fandango.com/the-angry-birds-movie-3-2026-242404/movie-overview"
+      providers: [
+        {
+          name: "Megaworld Cinemas",
+          logo: "assets/new-event-navigation-top/megaworld-cinemas-logo.png",
+          href: "https://tickets.megaworldcinemas.com/"
+        },
+        {
+          name: "SM Cinema",
+          logo: "assets/new-event-navigation-top/sm-cinema-logo.png",
+          href: "https://www.smcinema.com/"
+        }
+      ]
     },
     countdownRelease: "2026-12-23T16:00:00+08:00",
     countdownOver: "NOW SHOWING"
@@ -114,7 +124,12 @@
 
   const navigationPromoMarkup = `
     <div class="site-header__promo" role="group" aria-label="Movie tickets">
-      <a class="site-header__promo-ticket" href="${navigationPromo.ticket.href}" target="_blank" rel="noopener noreferrer" aria-label="${navigationPromo.ticket.label} for ${navigationPromo.ticket.title}"><img class="site-header__promo-ticket-logo" src="${navigationPromo.ticket.logo}" alt=""><span>${navigationPromo.ticket.label}</span></a>
+      <details class="site-header__promo-ticket-menu">
+        <summary class="site-header__promo-ticket" aria-label="${navigationPromo.ticket.label} for ${navigationPromo.ticket.title}"><span>${navigationPromo.ticket.label}</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+        <div class="site-header__promo-ticket-options" aria-label="Choose a cinema">
+          ${navigationPromo.ticket.providers.map(provider => `<a href="${provider.href}" target="_blank" rel="noopener noreferrer"><span class="site-header__promo-ticket-option-logo"><img src="${provider.logo}" alt=""></span><span>${provider.name}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>`).join("")}
+        </div>
+      </details>
       <div class="site-header__promo-feature">
         <img src="${navigationPromo.film.image}" alt="${navigationPromo.film.imageAlt}">
         <span class="site-header__promo-copy"><small>${navigationPromo.ticket.status}</small><strong>${navigationPromo.ticket.title}</strong></span>
@@ -137,9 +152,29 @@
     .site-header__promo-copy { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.2; text-align: left; }
     .site-header__promo-copy small { color: #57375f; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
     .site-header__promo-copy strong { overflow: hidden; color: #24172d; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-overflow: ellipsis; white-space: nowrap; }
-    .site-header__promo-ticket { display: inline-flex; width: max-content; max-width: 100%; min-height: 30px; justify-self: start; align-items: center; justify-content: center; gap: 5px; padding: 0 9px; border: 1px solid rgba(48, 30, 56, .42); border-radius: 999px; color: #24172d; background: rgba(255, 255, 255, .3); font-size: 8px; font-weight: 800; letter-spacing: .06em; white-space: nowrap; transition: transform .2s ease, background .2s ease; }
-    .site-header__promo-ticket:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .62); }
-    .site-header__promo-ticket-logo { width: 54px; height: 16px; object-fit: contain; }
+    .site-header__promo-ticket-menu { position: relative; z-index: 5; width: max-content; max-width: 100%; justify-self: start; }
+    .site-header__promo-ticket { display: inline-flex; width: max-content; max-width: 100%; min-height: 34px; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; border: 1px solid rgba(48, 30, 56, .48); border-radius: 999px; color: #24172d; background: #ffd65a; box-shadow: 0 2px 0 rgba(48, 30, 56, .12); cursor: pointer; font-size: 8px; font-weight: 800; letter-spacing: .045em; list-style: none; white-space: nowrap; transition: transform .2s ease, background .2s ease; }
+    .site-header__promo-ticket::-webkit-details-marker { display: none; }
+    .site-header__promo-ticket::marker { content: ""; }
+    .site-header__promo-ticket:hover, .site-header__promo-ticket-menu[open] .site-header__promo-ticket { transform: translateY(-1px); background: #ffe18a; }
+    .site-header__promo-ticket:focus-visible, .site-header__promo-ticket-options a:focus-visible { outline: 2px solid #24172d; outline-offset: 3px; }
+    .site-header__promo-ticket > i { font-size: 7px; }
+    .site-header__promo-ticket > i { transition: transform .2s ease; }
+    .site-header__promo-ticket-menu[open] .site-header__promo-ticket > i { transform: rotate(180deg); }
+    .site-header__promo-ticket-menu.is-closing .site-header__promo-ticket > i { transform: rotate(0); }
+    .site-header__promo-ticket-options { position: absolute; top: calc(100% + 8px); left: 0; display: grid; width: max-content; min-width: 215px; gap: 4px; padding: 6px; border: 1px solid rgba(48, 30, 56, .18); border-radius: 9px; background: #fffaf0; box-shadow: 0 12px 30px rgba(36, 23, 45, .22); transform-origin: top left; }
+    .site-header__promo-ticket-menu[open] .site-header__promo-ticket-options { animation: site-promo-ticket-dropdown-in .2s cubic-bezier(.2, .8, .2, 1) both; }
+    .site-header__promo-ticket-menu[open].is-closing .site-header__promo-ticket-options { animation: site-promo-ticket-dropdown-out .14s ease-in both; }
+    .site-header__promo-ticket-menu[open] .site-header__promo-ticket-options a { animation: site-promo-ticket-option-in .24s ease-out both; }
+    .site-header__promo-ticket-menu[open] .site-header__promo-ticket-options a:nth-child(2) { animation-delay: 35ms; }
+    @keyframes site-promo-ticket-dropdown-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes site-promo-ticket-dropdown-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(-4px) scale(.98); } }
+    @keyframes site-promo-ticket-option-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
+    .site-header__promo-ticket-options a { display: flex; min-height: 42px; align-items: center; gap: 9px; padding: 5px 8px; border-radius: 5px; color: #24172d; font-size: 10px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .site-header__promo-ticket-options a:hover { background: #ffedbd; }
+    .site-header__promo-ticket-option-logo { display: grid; width: 62px; height: 30px; flex: 0 0 auto; place-items: center; }
+    .site-header__promo-ticket-option-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .site-header__promo-ticket-options a > i { margin-left: auto; font-size: 9px; opacity: .65; }
     .site-header__promo-countdown { display: flex; min-width: 0; align-items: center; justify-content: flex-end; gap: 12px; line-height: 1; }
     .site-header__promo-days { display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; gap: 3px; }
     .site-header__promo-days strong { width: 3ch; font-size: 20px; font-variant-numeric: tabular-nums; font-weight: 900; text-align: center; }
@@ -163,8 +198,7 @@
       .site-header__promo-feature > img { width: 28%; max-height: 36px; }
       .site-header__promo-copy small { font-size: 6px; }
       .site-header__promo-copy strong { font-size: 9px; }
-      .site-header__promo-ticket { min-height: 30px; gap: 5px; padding: 0 9px; font-size: 8px; }
-      .site-header__promo-ticket-logo { width: 52px; }
+      .site-header__promo-ticket { min-height: 30px; gap: 4px; padding: 0 7px; font-size: 7px; }
       .site-header__promo-countdown { gap: 7px; }
       .site-header__promo-days strong { font-size: 16px; }
       .site-header__promo-clock { gap: 3px; }
@@ -180,8 +214,9 @@
       .site-header__promo-feature > img { width: 26%; max-height: 28px; }
       .site-header__promo-copy small { font-size: 5px; letter-spacing: .06em; }
       .site-header__promo-copy strong { font-size: 7px; letter-spacing: .01em; }
-      .site-header__promo-ticket { min-height: 27px; gap: 4px; padding: 0 6px; font-size: 6px; letter-spacing: .02em; }
-      .site-header__promo-ticket-logo { width: 34px; height: 14px; }
+      .site-header__promo-ticket { min-height: 27px; gap: 3px; padding: 0 5px; font-size: 5px; letter-spacing: 0; }
+      .site-header__promo-ticket > i { font-size: 5px; }
+      .site-header__promo-ticket-options { min-width: 195px; }
       .site-header__promo-countdown { gap: 5px; }
       .site-header__promo-days strong { font-size: 13px; }
       .site-header__promo-clock { gap: 2px; }
@@ -196,14 +231,18 @@
       .site-header__row { gap: 7px; }
       .site-header__promo { grid-template-columns: minmax(0, .85fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 3px; }
       .site-header__promo-copy strong { font-size: 6px; }
-      .site-header__promo-ticket { gap: 2px; padding: 0 4px; font-size: 5px; }
-      .site-header__promo-ticket-logo { width: 27px; height: 12px; }
+      .site-header__promo-ticket { gap: 2px; padding: 0 3px; font-size: 4px; }
+      .site-header__promo-ticket-brands img { width: 13px; height: 11px; }
       .site-header__promo-countdown { gap: 3px; }
       .site-header__promo-days strong { font-size: 11px; }
       .site-header__promo-clock strong { font-size: 8px; }
       .site-header__promo-clock small, .site-header__promo-days small { font-size: 3px; }
       .site-header__promo-countdown.is-one-day-left .site-header__promo-days small { font-size: 5px; }
       .site-header__promo-now { font-size: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .site-header__promo-ticket-menu[open] .site-header__promo-ticket-options,
+      .site-header__promo-ticket-menu[open] .site-header__promo-ticket-options a { animation: none; }
     }
   `;
 
@@ -280,6 +319,13 @@
     // false = active/public (show the panel); true = not active/private (hide it).
     mode: false,
     items: [{
+      subheading: "NOW SHOWING!!!",
+      releaseDate: "DECEMBER 23, 2026",
+      description: "The Angry Birds Movie 3 is now showing in theaters! Catch the latest adventure of Red, Chuck, Bomb, and the rest of the flock as they face new challenges and hilarious situations. Don't miss out on the fun and excitement!",
+      image: "assets/home/what's-new/now-showing.jpg",
+      imagePosition: "center 38%"
+    },
+    {
       subheading: "OUT NOW TICKETS AVAILABLE",
       releaseDate: "DECEMBER 4, 2026",
       description: "Get ready for another exciting adventure with The Angry Birds Movie 3! Buy your tickets or book your seats now and experience the fun, laughter, and action on the big screen. Don't miss out!",
@@ -317,16 +363,6 @@
       imagePosition: "center 38%",
       link: "https://youtu.be/rz1B4B2yBZY?si=KX47yq_KBNDI5wGy",
       linkLabel: "WATCH TRAILER",
-      linkTarget: "_blank"
-    },
-    {
-      subheading: "LOVE OR ANGER?",
-      releaseDate: "NOVEMBER 17, 2026",
-      description: "",
-      image: "assets/home/what's-new/angry-birds.jpg",
-      imagePosition: "center 48%",
-      link: "https://youtu.be/Jy2MuNRb_9w?si=-rWrmFe2QiZwmtuz",
-      linkLabel: "WATCH IT",
       linkTarget: "_blank"
     },
     ]
@@ -1160,6 +1196,56 @@
 
     tick();
     window.setInterval(tick, 1000);
+  }
+
+  function setupNavigationPromoDropdown() {
+    document.querySelectorAll(".site-header__promo-ticket-menu").forEach((menu) => {
+      const summary = menu.querySelector(".site-header__promo-ticket");
+      if (!summary || menu.dataset.dropdownReady === "true") return;
+      menu.dataset.dropdownReady = "true";
+      let closeTimer = 0;
+
+      const closeMenu = () => {
+        if (!menu.open || menu.classList.contains("is-closing")) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          menu.open = false;
+          return;
+        }
+        menu.classList.add("is-closing");
+        closeTimer = window.setTimeout(() => {
+          menu.open = false;
+          menu.classList.remove("is-closing");
+          closeTimer = 0;
+        }, 140);
+      };
+
+      summary.addEventListener("click", (event) => {
+        event.preventDefault();
+        if (!menu.open) {
+          window.clearTimeout(closeTimer);
+          menu.classList.remove("is-closing");
+          menu.open = true;
+          return;
+        }
+        if (menu.classList.contains("is-closing")) {
+          window.clearTimeout(closeTimer);
+          closeTimer = 0;
+          menu.classList.remove("is-closing");
+          return;
+        }
+        closeMenu();
+      });
+
+      menu.querySelectorAll(".site-header__promo-ticket-options a").forEach((link) => link.addEventListener("click", closeMenu));
+      document.addEventListener("pointerdown", (event) => {
+        if (!menu.contains(event.target)) closeMenu();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !menu.open) return;
+        closeMenu();
+        summary.focus();
+      });
+    });
   }
 
   function setupNavigation() {
@@ -2373,6 +2459,7 @@
     mountSharedRegions();
     setupImageLoaders();
     setupNavigationPromoCountdown();
+    setupNavigationPromoDropdown();
     setupLocalClock();
     setupNavigation();
     setupPageTransition();
